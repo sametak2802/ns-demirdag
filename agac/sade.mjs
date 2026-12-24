@@ -1,0 +1,8 @@
+// sade.mjs: geo.bin -> sadeleştirilmiş gövde/dal ağı. node sade.mjs <klasör> <hedef üçgen parça başına oran JSON'u>
+import fs from 'fs'; import { MeshoptSimplifier as S } from '/home/claude/oyun/node_modules/meshoptimizer/index.js'; await S.ready;
+const [,, D, hedefS, hataS] = process.argv, hedef = JSON.parse(hedefS), b = fs.readFileSync(D + '/geo.bin'), out = []; let o = 0;
+while (o < b.length) { const a = b.readInt32LE(o), nv = b.readInt32LE(o + 4), nt = b.readInt32LE(o + 8); o += 12; const F = n => { const r = new Float32Array(b.buffer.slice(b.byteOffset + o, b.byteOffset + o + n * 4)); o += n * 4; return r; }, p = F(nv * 3), n = F(nv * 3), u = F(nv * 2), i = new Uint32Array(b.buffer.slice(b.byteOffset + o, b.byteOffset + o + nt * 12)); o += nt * 12; const h = Math.min(nt, hedef[a] ?? hedef[0]) * 3; if (!h) continue;
+  const at = new Float32Array(nv * 5); for (let k = 0; k < nv; k++) at.set([n[k * 3], n[k * 3 + 1], n[k * 3 + 2], u[k * 2], u[k * 2 + 1]], k * 5);
+  let [r, e] = S.simplifyWithAttributes(i, p, 3, at, 5, [.25, .25, .25, .6, .6], null, h, +(hataS || .2)); if (r.length > h * 1.6) { const [r2, e2] = S.simplify(r, p, 3, h, .5, ['Prune']); if (r2.length < r.length) { r = r2; e = e2; } } if (r.length > h * 1.8) { const [r2, e2] = S.simplifySloppy(r, p, 3, null, h, .6); if (r2.length > 60) { r = r2; e = e2; } }
+  const m = new Map(), P = [], N = [], U = [], I = []; for (const k of r) { if (!m.has(k)) { m.set(k, m.size); P.push(p[k * 3], p[k * 3 + 1], p[k * 3 + 2]); N.push(n[k * 3], n[k * 3 + 1], n[k * 3 + 2]); U.push(u[k * 2], u[k * 2 + 1]); } I.push(m.get(k)); } out.push({ a, P, N, U, I }); console.error(' parça', a, nt, '->', I.length / 3, 'hata', e.toFixed(3)); }
+fs.writeFileSync(D + '/geo.json', JSON.stringify(out));

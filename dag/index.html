@@ -52,6 +52,11 @@
   <label class="adl" for="ts-kod">Öbür cihazdan gelen kod</label><textarea id="ts-kod" rows="2" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="NSD-..."></textarea>
   <div class="sira"><button id="ts-yap">Yapıştır</button><button id="ts-getir">Karakteri getir</button><button id="ts-kapat">Kapat</button></div><p id="ts-son"></p></div></section>
 <section id="yenilik" hidden><div class="kart"><h2>Yenilikler</h2><ul>
+  <li><b>Gerçek dünya</b>Ağaç, çalı ve otlar gerçek bitkilerin 3D taramasından. Orman sıklaştı, çöl ve karlı yayla doldu.</li>
+  <li><b>Çimler hep yerinde</b>Koşarken belirmez, baştan oradadır. Gölgeler uzaktaki ağaçlarda da var.</li>
+  <li><b>Dik koşu</b>Karakterin öne kapanmadan, insan gibi koşar.</li>
+  <li><b>Sıradağlar</b>Ufukta Kaçkarların gerçek yükseklik haritasından karlı dağlar. Yanardağ tütüyor.</li>
+  <li><b>Sade ekran</b>Ortalık sakinken tuşlar solar, isimler yalnız yakında görünür. Ayarlardan kapatabilirsin.</li>
   <li><b>Gerçek insanlar</b>Yüz, saç, kaftan, zırh baştan yapıldı. Yürüyüş ve koşu gerçek insan hareketinden.</li>
   <li><b>Gerçek hayvanlar</b>Kurt, domuz ve ayı kürklü. Atının eyeri, üzengisi, dizgini var.</li>
   <li><b>Tuşları düzenle</b>Oyunda Ayarlar'ı aç. Tuşu sürükle, iki parmakla büyüt, istemediğini gizle, solak dizilime geç.</li>
@@ -79,9 +84,10 @@
   <label class="masa">Fare<select id="a-f"><option value="1">Klasik, imleç serbest</option><option value="0">Nişanlı, imleç kilitli</option></select></label>
   <label>Görüntü<select id="a-q"><option value="oto">Otomatik</option><option value="dusuk">Düşük</option><option value="orta">Orta</option><option value="yuksek">Yüksek</option><option value="ultra">Ultra</option></select></label>
   <label>Yapay oyuncular<select id="a-y"><option value="1">Açık</option><option value="0">Kapalı</option></select></label>
+  <label>Sade ekran<select id="a-sd"><option value="1">Açık</option><option value="0">Kapalı</option></select></label>
   <label>Kare hızı<select id="a-hz"><option value="30">30, pil dostu</option><option value="60">60</option><option value="0">En yüksek</option></select></label>
   <label class="uyg">Ekran<select id="a-yon"><option value="yatay">Yatay</option><option value="dikey">Dikey</option><option value="oto">Telefona göre</option></select></label></div>
-  <details id="emek"><summary>Kullanılan parçalar</summary><p>Kurt ve ayı: “Wolf”, Tari Buttaccio. Domuz: “Boar”, Polynudj. At: “1801005 - Ping Pong”, Arty Lobster. Üçü de Sketchfab, CC BY 4.0, oyun için değiştirildi. İnsanlar MakeHuman ve Mesh2Motion, dokular Poly Haven ve ambientCG, ses kayıtları freesound, iskelet hareketleri KayKit (hepsi CC0). Motor three.js (MIT). Yazı Alegreya (OFL).</p></details>
+  <details id="emek"><summary>Kullanılan parçalar</summary><p>Kurt ve ayı: “Wolf”, Tari Buttaccio. Domuz: “Boar”, Polynudj. At: “1801005 - Ping Pong”, Arty Lobster. Üçü de Sketchfab, CC BY 4.0, oyun için değiştirildi. İnsanlar MakeHuman ve Mesh2Motion, bitki, kaya ve dokular Poly Haven ve ambientCG, ses kayıtları freesound, iskelet hareketleri KayKit (hepsi CC0). Ufuktaki dağların yükseklik verisi SRTM, ABD Jeoloji Araştırmaları Kurumu (USGS), Mapzen Terrain Tiles. Motor three.js (MIT). Yazı Alegreya (OFL).</p></details>
   <div class="sira"><button id="a-duz">Tuşları düzenle</button><button id="a-tam">Tam ekran</button><button id="a-ana" hidden>Ana menü</button><button id="a-cik" class="uyg">Oyundan çık</button><button id="a-kapat" class="ana">Tamam</button></div>
 </div></section>
 <section id="duzen" hidden><div class="kts"></div><div class="dzb"><div class="dz1"><b id="dz-ad"></b><label>Boy<input id="dz-b" type="range" min=".5" max="2.2" step=".05"><u id="dz-by"></u></label><button id="dz-g">Gizle</button><button id="dz-s">Bunu sıfırla</button></div><div class="dz2"><label>Görünürlük<input id="dz-o" type="range" min=".25" max="1" step=".05"></label><button id="dz-l">Solak</button><button id="dz-h">Hepsini sıfırla</button><button id="dz-k" aria-label="Paneli aşağı ya da yukarı al">⇅</button><button id="dz-t" class="ana">Tamam</button></div><small>Tut sürükle, köşesinden ya da iki parmakla büyüt</small></div></section>

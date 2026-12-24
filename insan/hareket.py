@@ -52,6 +52,43 @@ ekle('Spellcast_Raise',['spell-simple-enter','two-hand-blast','spell-simple-exit
 ekle('2H_Ranged_Aiming','bow-pull-hold'); ekle('2H_Ranged_Shoot','bow-release'); ekle('Death_A','death-b',1.6); ekle('Death_B','death-c',2.3); ekle('Hit_A','hit-chest',.55); ekle('Hit_B','hit-knockback',.867)
 ekle('Dodge_Forward','roll',.62,t0=.12,t1=1.45); ekle('Dodge_Backward','dodge-back',.5,t0=.05,t1=.8); ekle('Cheer','victory-fist-pump'); ekle('Interact','interact',1.9); ekle('Taunt','angry',1.4); ekle('Block','sword-block'); ekle('Sit_Floor_Idle','meditate')
 for a,b in D(Konus='idle-talking',Dinle='idle-listening',KolKavus='idle-foldarms',Silkin='idle-shakeoff',Davul='drumming',Dua='pray',OltaAt='fishing-cast',OltaBekle='golf-idle',OltaCek='fishing-reel',OltaYakala='fishing-catch',Topla='pick-up',Selam='greeting',Usu='shiver',Yorgun='tired-hunched',Otur='sitting-idle',OturKonus='sitting-talking',AtUstu='mount-idle',Cekic='hammering',Yuz='swim-fwd',Uyu='sleeping',Kalk='laytoidle',Basla='head-nod',Throw='throw-ball',Odun='chop-wood',KilicCek='weapon-draw',Yarali='idle-hurt').items(): ekle(a,b)
+# koşuda gövde dikleşir: kaynak klipler 22-36 derece öne eğik, gerçek koşucu 6-9
+def dunya(r,p):
+    T={b:np.array(K.n[b]['t']) for b in sirali}; N=len(r); W=np.zeros((N,len(sirali),4)); X=np.zeros((N,len(sirali),3))
+    for i,b in enumerate(sirali):
+        u=UST[i]
+        if u<0: W[:,i]=r[:,i]; X[:,i]=p
+        else: W[:,i]=qm(W[:,u],r[:,i]); X[:,i]=X[:,u]+qv(W[:,u],T[b][None])
+    return W,X
+def eks(a): h=np.asarray(a)/2; return np.stack([np.sin(h),0*h,0*h,np.cos(h)],-1)
+ters=lambda q:q*np.array([-1,-1,-1,1])
+def dik(ad,hedef,zip_=1.,bas=.06):
+    r,p,s,hz=C[ad]; r=r.copy(); p=p.copy(); W,X=dunya(r,p); I=ix; e=lambda X:np.arctan2(X[:,I['neck_01'],2]-X[:,I['pelvis'],2],X[:,I['neck_01'],1]-X[:,I['pelvis'],1])
+    a=e(X).mean()-np.radians(hedef); f0=X[:,[I['foot_l'],I['foot_r']]].copy()
+    for _ in range(3): # birkaç turda hedefe otur
+        pay=dict(pelvis=.42,spine_01=.72,spine_02=.92,spine_03=1.) ; W2=W.copy(); q={b:eks(np.full(len(r),-a*k)) for b,k in pay.items()}
+        for b,k in pay.items(): W2[:,I[b]]=qm(q[b],W[:,I[b]])
+        # yerel karşılıklar: bacaklar dünya yönünü korur, kollar ve boyun gövdeyle döner
+        r2=r.copy()
+        for i,b in enumerate(sirali):
+            u=UST[i]
+            if u<0: r2[:,i]=W2[:,i]
+            elif b in pay: r2[:,i]=qm(ters(W2[:,u]),W2[:,i])
+            elif b.startswith('thigh'): r2[:,i]=qm(ters(W2[:,u]),W[:,i])
+        # baş: ileri bakar
+        W3,X3=dunya(r2,p); h=I['head']; n=I['neck_01']; R0=np.array(kaynak().poz('rest-pose',0)[0]['head']); D_=qm(W3[:,h],ters(R0)[None].repeat(len(r),0)); z=qv(D_,np.array([[0,0,1.]]).repeat(len(r),0)); pt=-np.arcsin(np.clip(z[:,1],-1,1)); d=bas-(pt.mean()*.8+pt*.2)
+        nW=qm(eks(d*.5),W3[:,n]); r2[:,n]=qm(ters(W3[:,UST[n]]),nW); hW=qm(eks(d),W3[:,h]); r2[:,h]=qm(ters(nW),hW); _,X4=dunya(r2,p); a+=e(X4).mean()-np.radians(hedef)
+    y=p[:,1]; m=y.min(); p[:,1]=m+(y-m)*zip_; _,X5=dunya(r2,p); C[ad]=(r2,p,s,hz); fy=X5[:,[I['ball_l'],I['ball_r']],1].min(); fy0=X[:,[I['ball_l'],I['ball_r']],1].min(); print(ad,'eğim',round(float(np.degrees(e(X).mean())),1),'->',round(float(np.degrees(e(X5).mean())),1),'ayak ucu en alt',round(float(fy0),3),'->',round(float(fy),3),'kalça oynama',round(float(np.ptp(y)),3),'->',round(float(np.ptp(p[:,1])),3))
+def adimkis(ad,k,ucus=.30): # uzun atlama gibi adım kısalır: uyluk salınımı k katı, ayak yüksekliği korunur
+    r,p,s,hz=C[ad]; r=r.copy(); p=p.copy(); W,X=dunya(r,p); I=ix; en=lambda X:np.minimum(X[:,[I['ball_l'],I['ball_r']],1].min(1),X[:,[I['foot_l'],I['foot_r']],1].min(1)-.07); m0=en(X)
+    for t in 'lr':
+        a,b=I['thigh_'+t],I['calf_'+t]; d=X[:,b]-X[:,a]; ac=np.arctan2(d[:,2],-d[:,1]); o=ac[:-1].mean(); fark=(ac-o)*(1-k); nW=qm(eks(fark),W[:,a]); r[:,a]=qm(ters(W[:,UST[a]]),nW)
+    _,X2=dunya(r,p); g0=np.percentile(m0,15); f=(g0+np.clip(m0-g0,0,1)*ucus-en(X2))[:-1]; y=p[:-1,1]+f; y0=y.copy()
+    for _ in range(5): y=(np.roll(y,1)+2*y+np.roll(y,-1))/4
+    y=y+max(0,(y0-y).max()-.012); p[:,1]=np.r_[y,y[0]]; C[ad]=(r,p,s,hz); _,X3=dunya(r,p); print(ad,'adım',round(float(np.ptp(X[:,I['foot_l'],2])),2),'->',round(float(np.ptp(X3[:,I['foot_l'],2])),2),'en alt',en(X3).min().round(3),'kalça',np.ptp(p[:,1]).round(3))
+for a in('Kos','Running_A','Running_C'): dik(a,7,.62); adimkis(a,.82)
+for a in('Depar','Running_B'): dik(a,11,.85)
+dik('KadinKos',6,.9)
 # koşu hızları: ayak yerdeyken geriye gidiş, en hızlı üçte bir atılır
 def adim(ad):
     r,p,s,_=C[ad]; Rs,Ps,_=kaynak().poz('rest-pose',0); T={b:np.array(K.n[b]['t']) for b in sirali}; N=len(r); W=np.zeros((N,len(sirali),4)); X=np.zeros((N,len(sirali),3))

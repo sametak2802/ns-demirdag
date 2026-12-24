@@ -1,51 +1,69 @@
-# Çalışma notları
+# NS Demirdağ 2 — gece çalışması notları (bağlam sıkışırsa buradan devam)
+Kullanıcı (24 Ara 2026 00:24): "Demirdağ mükemmel, ondan devam edelim, daha çok onu Metin2'ye benzetirsen daha hoşuma gider, kolay gelsin". Sabaha kadar çalış.
+Cihazları: Huawei MateBook X Pro (zayıf iGPU olabilir), Xiaomi 12T Pro. Türkçe, samimi ton. "published" deme, "güncelledim" de.
+Aynı artifact güncellenecek: slug c7a0ea51-d34c-48f9-ba3b-b78ff8e4a49f (NS Demirdağ, read=owner), son sürüm 1798059825-0291. Yeni oyun klasörü: /home/claude/oyun/dag/ (eski sürüm demirdag/ duruyor).
+Metin2 ADI, haritası, yaratığı, eşyası, logosu KOPYALANMAZ: tür aynı, isimler/tasarımlar bizim (Yada Taşı, akçe, Tepegöz, Karakoncolos, Evren...).
 
-Oyunu geliştirirken bakılacak yer. İsimler, yaratıklar, eşyalar ve harita bu oyuna özgüdür; başka bir oyunun adı, haritası, yaratığı ya da logosu kopyalanmaz.
+## Sistem
+- Tek açık dünya 1536x1536 m, x doğu, z güney (kuzey = -z), su kotu y=0. Yükseklik 1024² (1.5 m/teksel).
+- Bölgeler: köy (0,330) Gökbörü Obası + ova; orman (-480,130); çöl (480,130); kar (0,-260); yanan dağ (0,-640); Demir Kule.
+- Modüller: core.js (motor), veri.js (tablolar), dunya.js (arazi, bitki, su, gök), karakter.js (iki ayak), dort.js (dört ayak), oyun.js, arayuz.js.
+- Kayıt: localStorage + db (data/users/<id>/demirdag), user yeteneği gerekir.
+## İlerleme
+- [00:55] dag/ içinde çalışan: yer.js (arazi+LOD+zemin), bitki.js (ağaç/çimen/kaya+uzak resim), dunya.js (gök, gün, su, hava), dort.js (dört ayak, hesapla yürüyüş: Char4.update(dt,v,yer), saldir('isir|vur|pence|saha',s), dead 0..1), malzeme.js (kurkler), karakter.js (Kind/Char/Cape). Arazi üretimi: arac/arazi.c -> arac/dunya_paket.py. Modeller: blender/hayvan.py <kurt|domuz|ayi|at> -> arac/glb.py <ad>. Test: dag/dene.js + test/w1.mjs, h1.mjs, g1.mjs (BAK(p,l,f,saat)).
+- Sıra: veri.js, oyun.js, arayuz.js, index.html, stil.css (oynanır v2) -> sonra içerik: alp.py (zırh setleri, NPC, haydut), silahlar, iskelet, örümcek, akrep, Tepegöz, Evren, köy yapıları, Demir Kule, müzik.
+- [01:35] savas.js + arayuz.js yazıldı (denenmedi). blender/koy.py -> koy.glb (ev1 ev2 tezgah1/2 kule obakapi kazik kuyu kopru iskele yuk araba saman mesale cadir barikat kazan sutun1/2 kemerli duvar basheykel kaburga buzdiken bazalt yada yadaparca). Modeller artık kayıpsız küçültülüyor: arac/glb.py <ad> (/tmp/ad.glb), arac/anim_az.py (anim), core.js glbAc açar. malzeme.js: tek çizim (tekGeo/tekM/insanM/RENK/HAYVAN, mk.tek). Kind o.tek renkleri, o.el [[silah,kemik]]; ch.vur.value = vuruş parlaması. SIRADA: koy.js (yerleşim), oyun.js, ikon.js, index.html, stil.css, test.
+- [01:53] YAYINDA (güncellendi): slug c7a0ea51 sürüm 1798066324-4cfc, db+user yetenekleri açık, 110 dosya. Kullanıcıya kısa not gönderildi. Çalışan: dünya, köy (koy.js), savaş (savas.js), arayüz (arayuz.js, ikon.webp <- blender/ikon.py), yol bulucu (yol.js, G tuşu), müzik (audio/dag.py), bot (test/bot_dag.mjs: DAK=dk BAS=json), kapak (test/kapak.mjs), gerçek akış testi (NOTEST=700 test/r1.mjs), test/kontrol.sh dag = sözdizimi.
+- SIRADA (içerik): örümcek, akrep, iskelet, Tepegöz, Karakoncolos, Evren modelleri; Demir Kule zindanı; kahraman yakından daha iyi; performans; belki room ile beraber oynama; bot ile bütün oyunu bitirme.
+- [02:08] Kalite kademeleri (W.kademe 0/1/2, oto düşer), at üstünde vuruş (atVur, karakter.js a:/u: katman klipleri), kurt yoldaş (yoldas.js, görev 'Öksüz börü', K.kurt), yeni yaratıklar (bocek.js + 5 glb) güncellendi. Sıradaki: Evren (ejderha), krater arenası, Demir Kule zindanı, room ile beraber oynama, bot ile tüm oyun.
+- [02:35] EVREN tamam: blender/evren.py -> evren.glb, dag/ejder.js (gövde/kanat/zar), dag/evren.js (dövüş, geçit yeri, yanan yer), dag/gecit.js (O.gecit listesi, O.gecitGir), krater adası arac/arazi.c'de (bitki.json ESKİSİ korunmalı: /tmp/yedek), savas.js olc() çok parçalı gövde, me.it itilme, lav hasarı. Test: test/e1.mjs (pozlar), test/e2.mjs (dövüş; CAN=.66 uçuş, CAN=.01 ölüm, ISTE=1 alev, VUR=0/1). Sesler: ejder alev kanat solu. Görev 'Evren' (son görev), K.dev=1 geçidi açar.
+- [03:1x] DEMİR KULE tamam: blender/kule.py -> kulem.glb (kuledis, salon, flama, mangal, sandik, sandikkapak, ataors), dag/zindan.js (O.zd durum, O.zindan etkin yer {yer,it,icte}, KT kat görünüşleri, W.yer.ov kat kotu, W.icM iç ışık, O.disari), gecit.js'de yalin/nesne/yer/var, veri.js olcek(), arayuz.js ata(). Görev 'Demir Kule' (Karakoncolos'tan sonra). Test: test/k1.mjs (görünüş), test/k2.mjs (bot: SV, KAT, KARE).
+- [02:58] GÜNCELLENDİ sürüm 1798070234-5be1: yeni kahraman/köylü modelleri (alp.py), bölge avları + Otacı defteri (av.js), kule müziği. Bot tüm oyunu bitirdi (sv1->51 ~117 dk, Evren gerçek denge ile ~2.3 dk, 16 şerbet, 0 ölüm). bot2.mjs düzeltildi (evren hsv=50, geçit menzili 3 m).
+- PLAN (sıra): 1) SOY SEÇİMİ: Alp / Okçu (yay, at üstünde ok) / Kam (asa+davul, büyü) + 3 karakter yuvası + karakter seçme ekranı -> dag/soy.js; silah.py'ye yay1-8, asa1-8, sadak, davul; ikon.py sırasına y1..y8 a1..a8 SONA; veri.js BECS. 2) Obada pazar tezgâhları + bozkırda gezen öbür alpler (yapay oyuncu, ad + unvan). 3) Balıkçılık (Gökgöl). 4) room ile beraber oynama (isteğe bağlı). 5) bot ile üç soyu da dene, denge. 6) telefon/laptop ekran, not, son mesaj.
+- [03:26] GÜNCELLENDİ sürüm 1798071911-4490: ÜÇ SOY. dag/soy.js (yay pozu IK, oklar, kam büyüleri, at üstünde ok, biner() eyer oturuşu), blender/yay.py -> yay.glb (yay1-8, asa1-8, sadak, davul), ikon.py sonunda y1..a8, veri.js SOY/BECS/becKur/soyEsya, esya.js 3 yuva (ns-demirdag-2, -1, -2; db demirdag, -1, -2), oyun.js karakter kartları (#yuvalar) + soy seçimi (#adsor), O.sec, O.MAS malzeme takımları. Testler: s1 (başlık+seçim), s2 (yay pozu), s3 (SOY, SEC beceriler), s4 (at üstü ok), s5 (biniş), s6 (P, kartlar), bot2 SOY=okcu|kam.
+- SIRADA: alpler.js = pazar tezgâhları + gezen yapay alpler + grup + düello + sohbet.
+- [03:40] alpler.js: 6 pazar tezgâhı (TZ, stok(), sergi(), kilim()), gezen/avlanan/atlı yapay alpler (Alp sınıfı, akil()), grup (grubaAl, en çok 2), düello (duelloAc, O.K.un ün, unvan()), sohbet (SOZ, O.sohbet(tip)). savas.js: alpVur, f.av (yaratığın hedefi alp), f.me, f.alpo, f.duello. Ayar: Yapay oyuncular (ns-yapay). Testler: z1 (pazar), z2 (av, grup), z3 (düello; SOY, RAK). Okçu bot 100 dk'da bitirdi, 0 ölüm -> orta/geç yaratıklar sertleştirilecek, şerbet azaltılacak.
+- [03:55] balik.js (olta, Balıkçı Toygar, iskele düzeldi), LOD (arac/lod.mjs -> alpl, silahl, yayl; karakter.js this.uz), şerbet bekleme 1.4 sn, reis +%25 can +%18 vuruş. Gerçek görüntüleyicide açılış doğrulandı (WebGL açık, hata yok). Alp bot 105 dk 0 ölüm, Kam 107 dk 3 ölüm.
+- SIRADA: açılış sineması (yeni oyunda), Oba Baskını olayı, beceri ustalığı (Beceri Kitabı), sonra room.
+- [04:07] sinema.js (yeni karakterde 3 sahnelik açılış, evrenSahne), baskin.js (obaya akın: K.bsk, 3 dalga, Akın Başı; test/akin.mjs SOY SV), beceri ustalığı (kitap, kitapOku, becAdi, 15'e kadar). bolgead %25'e indi. Canlı sürüm: publish sonucu aşağıda.
+- SIRADA: room ile gerçek arkadaşla oynama (isteğe bağlı), uzun bot + kontrol, telefon, son mesaj.
+- [04:40] GÜNCELLENDİ sürüm 1798076348-e0d4. core.js: ekran kartına göre başlangıç (gpuGuc), hızlı uyum (adapt, tier ±1), keskin büyütme (Post al(), kes), MSAA kademeye bağlı; oyun.js isit() = gölgelendiricileri başlıkta hazırlar. YENİ boy.js: TAMGA/BOYA/RAKIP, tamgaCiz, sancak (bez CPU dalga), pelerin (Cape, O.pelerin), boyKur/boyExp/bagis/boyaCagir, sancak savaşı (savasAc, S durum, boysAkil, bayrakTick), pusuTick; pencere 'boy' (B tuşu, #m-boy), HUD #savas, NPC boybey (9.4,313.1), görevler 'Boyu olmayan yiğit', 'İlk sancak savaşı'. Meydan (96,200) koy.js'de. Sesler audio/savas.py -> boru, savasm. Testler: b1 (pencere), b2 (boşta savaş), b3 (oynayan bot savaş: SOY SV RI KR AR), b4 (pusu), b5 (telefon), b6 (boybey, at üstü pelerin). arac/fark.py = canlıdan farklı dosyalar (kaydet ile işaretle). yedek/dag_0425 eski kopya.
+- SIRADA: 4. soy (kara büyülü kılıççı: "Kara Alp"?), sonra genel kontrol, gerçek görüntüleyici, kapak, son mesaj.
+- [05:19] GÜNCELLENDİ sürüm 1798078687-bf62 (Yörünge 1798078628-a8e0, Muhafız 1798078629-ac1b). BÜYÜK HIZ HATASI düzeldi: Particles'ta boş parçacıkların ömrü -99 idi, 3600 tane 99 m'lik görünmez kare çiziliyordu (yazılımla 11 sn -> 1.1 sn/kare). Üç oyunun core.js'i de düzeltildi. YENİ 4. soy Lanetli: lanet.js (kor kol, pence cek kilicb kure korku kara yarik kormos + kanat), veri.js SOY/BECS, uyar(). dogum(): boş öbek beklerken de doğar, uzak öbek yer açar. Testler: l1 (beceriler SEC=), s7 (başlık+seçim), pf2/pf3 (gerçek kare süresi readPixels ile), hiz.mjs (herhangi oyun).
+- [05:47] GÜNCELLENDİ (Ruh taşları, kervan, boyama). ruh.js (RUH tablosu veri.js, yuvaSay, tak, birlestir, ruhCiz), hizmet.js (HAT kervan yerleri, boyaUygula O.MAS renkleri, K.renk), yol.js ulas/ulasAdim (obadan varılabilir yerler), kamera duvara girmiyor (cm.d < .95 iken kahraman gizli), oba kapı kanatları katı, uzak ağaç kenarları temiz. ikon.py sonuna rt_* eklendi. Gerçek görüntüleyicide yeni sürüm 9 sn'de açıldı, hata yok (/tmp/gercek.py, set 8784...).
+- SIRADA: kapak resmi, son genel kontrol, son mesaj. İstenirse: maden, 2. zindan, room.
+- [05:58] GÜNCELLENDİ sürüm 1798081109-c2b1: OTO AV (otoav.js, T tuşu, #m-oto): sec/sonraki/git, acik() düz yol denetimi, görev avını önceler, öbek öbek gezer, düşeni toplar, şerbet içer. yol.js: dolan() kayayı/ağacı dolanır, yakin() dik yamaçta doğru kareyi seçer. Lanetli bot tüm görevleri 98 dk'da bitirdi, 0 ölüm. Testler: oa.mjs (SOY SV X Z DAK KR), oa2.mjs (iz), ph.mjs (telefon pencereleri).
+- SIRADA: KLASİK FARE (Metin2 gibi: sol tık yürü/vur/konuş/topla, sağ tuşla kamera, imleç serbest) -> fare.js; sonra Yada yağmuru olayı, sıralama, pazar kurma, örümcek mağarası.
+- [06:12] GÜNCELLENDİ sürüm 1798081898-d756: KLASİK FARE (fare.js; core Input: klasik, tik, bas, sur; TUS tablosu; ayar ns-fare 1=klasik 0=nişanlı; kısa dokunuş telefonda da hedef seçer), F1-F4 beceri, kaya dokusu blender/kaya_doku.py (zemin_c/n 5. ve 7. katman; yedeği /tmp/zemin_yedek_*.npy), yer.js/bitki.js kaya normali düzeldi. Testler: fr.mjs (KL=1), ft.mjs (telefon), tp.mjs, tk.mjs. shot.mjs testlerde ns-fare=0 yapar, KL=1 klasik bırakır.
+- SIRADA: Yada yağmuru olayı, sıralama tablosu, pazar kurma, örümcek mağarası (2. zindan), okey masası; kapak + açıklama; son denetim.
+- [06:34] GÜNCELLENDİ sürüm 1798083232-b158: AĞ MAĞARASI (magara.js: 5 oda, SDF biçimi S ızgarası, 8 yumurta kümesi -> ağdan kapı -> Ağ Ana; ağız (-384,173.5) ormanda, iç (-630,300,120); O.zindan.mag; hooklar f.vur_/f.kir_/f.tik_, y.tuk; mağara içi yol/acik), KENDİ TEZGÂHIN + SIRALAMA (tezgah.js; K.tz, K.sr; tur 'benim' tezgâh (-4.5,351); arayuz benimTez/sira), YADA YAĞMURU (yagmur.js; K.ygm). Testler: mg.mjs (GOR=1 görünüş; SOY SV HIZLI KR), tz.mjs, yg.mjs, kr.mjs. Okçu bot sorunsuz (krater çıkışında takılması bota özgü).
+- SIRADA: kapak + açıklama yenile, gerçek görüntüleyici denetimi, son uzun bot, son mesaj. Vakit kalırsa: okey masası, maden.
+- [06:41] GÜNCELLENDİ sürüm 1798083666-4ce4: OKEY MASASI (okey.js + okeykural.js, tur 'okey' tezgâh (6.2,326.2), K.okey; test ok.mjs, ok2.mjs), YENİLİKLER penceresi (index #yenilik, YSUR=3; liste değişince artır), yeni kapak (test/kapak2.mjs, CIK=dag/kapak.jpg), arama açıklaması. Kam bot 107 dk'da bitirdi, 1 ölüm. Gerçek görüntüleyicide 06:36 açılış tamam.
+- SIRADA (vakit kalırsa): maden, ilk 10 dakikayı klasik fareyle baştan oyna, performans; sonra son mesaj.
+- [06:59] GÜNCELLENDİ sürüm 1798084777-7929: hedef halkası (halkaTick), klasik modda ok tuşları kamera, WASD'de kamera yavaşça arkaya geçer, demirci görevinde doğru düğme öne çıkar. DÜZELTME: okey taşlarının .tas sınıfı Yada Taşı etiketini bozuyordu -> .otas; .ust -> .gst. Rastgele denemeler: fz.mjs (tuş/tık), fz2.mjs (pencereler) dört soyda hatasız.
+- [07:05] SON SÜRÜM 1798085072-f443 (yerel = canlı, yedek/dag_0705). Son Alp botu: bütün görevler 94,5 dk, 0 ölüm, hata yok. Gerçek görüntüleyicide açılış tamam (07:01). Denenemeyen: gerçek ekran kartında hız, seslerin kulağa gelişi, canlı sayfada db kaydı.
+- Sonraki fikirler: maden, Zor rakip boylar, room ile gerçek arkadaşla oynama, at için uzak model.
+- [12:32] APK 1.0 + GİTHUB: depo sametak2802/ns-demirdag (public, kullanıcı açtı), yerel /home/claude/ns-demirdag (arac/depo.sh kopyalar). APK 'indir' dalında (arac/indir_dali.sh <apk> <sürüm>), link https://github.com/sametak2802/ns-demirdag/raw/indir/NS-Demirdag.apk. Releases API'si ve gizli değerler bu oturuma kapalı. İmza: /home/claude/imza (jks + imza.properties), depoya girmez. Derleme: android/ içinde /opt/gradle/bin/gradle :app:assembleRelease; Maven aynası ~/.gradle/init.d/ayna.gradle; deneme :app:testReleaseUnitTest -Drobolectric.dependency.repo.url=https://maven-central.storage-download.googleapis.com/maven2/ -Drobolectric.dependency.repo.id=ayna. Yeni: dag/kabuk.js (köprü + karakter taşıma kodu NSD-), store artık NSKabuk'a da yazar, kare sınırı ns-hiz, --sol/--sag/--ust/--alt. Denemeler ts1, tl1, tl2, apk.mjs. Kullanıcı gece 42 dk oynamış: Gökbörü sv12 (db kaydı çalışıyor). Canlı sayfa sürümü 1798104581-23e3.
+- [12:55] Sanal telefon burada çalışmıyor (KVM yok, sistem çöküp duruyor), silindi. İmza paketi kullanıcıya gönderildi: cikti/NS-Demirdag-imza.zip.
 
-## Dünya
+## 1.1 GERÇEKÇİ SÜRÜM (24 Ara 17:31 isteği)
+Kullanıcı: karakter değişik yürüyor, his eski; gerçek dünyada gibi hissettirsin; oyuncu karakterleri gerçekçi; yürüyüş sesi yapay/sert; DÜĞME YERLERİ taşınabilir + büyür/küçülür; ENVANTERDE eşya yerleri değişebilsin (sürükle bırak); gerekirse benden eklemeler; "bu oyun mu gerçek hayat mı dedirtsin, şaşırt beni". Bitince: canlı artifact + APK 1.1 (surumAd/surumKod artır, arac/indir_dali.sh) + GitHub.
+AĞ AÇIK (curl çalışıyor): polyhaven API (api.polyhaven.com/assets, /files/<id>), ambientcg API, opengameart, freesound (önizleme mp3), files.makehumancommunity.org/asset_packs/<p>/<p>_cc0.zip, huggingface, archive.org, apt arşivi. Kaynaklar /home/claude/ext2: mhp/*.zip (MakeHuman CC0/CC-BY paketleri), mh (hedefler, base.obj; git kısmi klon: 'git ls-tree -l' KULLANMA, takılır), mpfb (rigs/standard game_engine), m2m/static/assets/human/animations/*.glb (230 CC0 insan hareketi), m2ma (horse blend'leri).
+PLAN: B) insan modeli: MakeHuman gövde+yüz+deri+saç, kumaş benzetimi (bpy cloth), PBR; KayKit kemik adları aynı kalır (hips spine chest head upperarml...), yeni kemikler neck clav parmak; klip adları aynı, içerik m2m'den aktarılır. C) düğme düzenleyici + çanta sürükle bırak. D) gerçek kayıt sesler. E) fotoğraf zemin/gök/ağaç/kaya. F) sınama, yayın, APK.
+Test: test/gor.mjs (V=[{x,z,y,s,c,l,f,an}] O={bos,giy,sv,soy}), eski görünüş test/eski_h.jpg.
 
-- Tek açık dünya, 1536 x 1536 m. x doğu, z güney (kuzey = -z), su kotu y = 0. Yükseklik haritası 1024², 1,5 m aralık.
-- Yerler: oba (0,330), orman (-480,130), çöl (480,130), karlı vadi (0,-260), yanan dağ (0,-640), Demir Kule (-262,-438), Gökgöl (196,505), sancak meydanı (96,200), Ağ Mağarası'nın ağzı (-384,173.5).
-- Arazi: `arac/arazi.c` üretir, `arac/dunya_paket.py` `assets/yer.json` ve `bitki.json` olarak paketler.
-
-## Modüller (`dag/`)
-
-- `core.js` motor: çizim hattı, parçacık, ses, kontrol, kalite ayarı (`adapt`), kare sınırı (`ns-hiz`). Aslı `lib/core.js`, `python3 build.py dag` kopyalar ve dosya boyutlarını `oyun.js` içindeki `LIST`'e yazar.
-- `oyun.js` kurulum, kamera, görev akışı, menüler, döngü. `ortak.js` modüllerin paylaştığı `O` nesnesi.
-- `veri.js` bütün sayılar: `YAR` yaratık, `ESYA`, `BECS` beceri, `GOREV`, `SOY`, `RUH`, `TAS`.
-- `esya.js` çanta, güç hesabı, basma, ganimet, kayıt (`oku`, `yaz`, `koyK`, `sil`; 3 yuva: `ns-demirdag-2`, `-1`, `-2`).
-- `savas.js` dövüş, `soy.js` okçu ve kam, `lanet.js` Lanetli, `yoldas.js` kurt.
-- `yer.js`, `bitki.js`, `dunya.js`, `koy.js` arazi, bitki örtüsü, gök, oba. `yol.js` yol bulma.
-- `karakter.js` iki ayaklılar, `dort.js` dört ayaklılar, `bocek.js`, `ejder.js`, `malzeme.js`.
-- `evren.js` ejderha dövüşü, `zindan.js` Demir Kule, `magara.js` Ağ Mağarası, `gecit.js` geçitler.
-- `alpler.js` yapay oyuncular ve pazar, `boy.js` boy ve sancak savaşı, `baskin.js` obaya akın, `yagmur.js` Yada yağmuru, `tezgah.js` kendi tezgâhın ve sıralama, `okey.js` ile `okeykural.js`, `balik.js`, `ruh.js`, `hizmet.js` (kervan, boyama), `av.js` bölge avları.
-- `otoav.js` oto av (T), `fare.js` klasik fare, `sinema.js` açılış, `arayuz.js` pencereler ve gösterge, `ikon.js` simgeler.
-- `kabuk.js` telefon uygulamasıyla köprü (`window.NSKabuk`), ekran kenarı, klavye, karakter taşıma kodu.
-- Modüller birbirini halka hâlinde içe aktarır: bir modülün en dış düzeyindeki kod başka modülün dışa verdiğine dokunmaz.
-
-## Telefon uygulaması (`android/`)
-
-- `AnaEkran.kt` oyunu `https://appassets.androidplatform.net/` adresinde, APK'nın içindeki dosyalardan açar. Sayfa internete çıkmaz.
-- `NSKabuk`: `oku/yaz/sil` (SharedPreferences "kayit"), `pano/panoya`, `kenar`, `yon`, `hz`, `surum/yeni/indir`, `cik`.
-- Oyundan uygulamaya: `nsGeri()` geri tuşu (1 harcandı, 0 çıkışa bırak), `nsDur(1|0)`, `nsKenar(sol, üst, sağ, alt, klavye)`.
-- Derlerken `oyunuTopla` görevi `dag/` ile `kutuphane/`yi birleştirir, internet adreslerini yerel adrese çevirir.
-
-## Denemeler
-
-`npm i playwright three@0.187.0 @fontsource/alegreya-sc@5.2.7 @fontsource/alegreya-sans@5.2.7` sonrası kökten:
-
-- `./test/kontrol.sh dag` sözdizimi.
-- `node test/shot.mjs dag test/<ad>.mjs GEN YÜK [mob]` sahneyi elle ilerleyen saatle çalıştırır, kareyi `test/` içine yazar. `KL=1` klasik fareyi bırakır, `NOTEST=30` gerçek zamanlı.
-- Sık kullanılanlar: `bot2` (oyunu baştan sona oynar; `SOY`, `DAK`), `fz` ve `fz2` (rastgele tuş ve tıklama), `oa` (oto av), `mg` (mağara), `k2` (kule), `e2` (ejderha), `b3` (sancak savaşı), `ts1` (karakter taşıma), `tl1` (telefon yatay), `pf3` (kare süresi).
-- `node test/apk.mjs <assets/oyun>` APK'nın dosyalarını internet kapalı ve sahte `NSKabuk` ile açar.
-
-## Yeni sürüm çıkarmak
-
-1. `dag/` içinde değişikliği yap, `./test/kontrol.sh dag`.
-2. `android/app/build.gradle.kts`: `surumAd`, `surumKod` artır.
-3. `./gradlew :app:assembleRelease` (aynı imza anahtarıyla).
-4. `arac/indir_dali.sh <apk> X.Y`: APK'yı ve `surum.txt` dosyasını `indir` dalına koyar. Bu dal tek kayıtlık tutulur, ana dal şişmez. Eski sürümü olan telefonda başlıkta "Yeni sürüm" düğmesi çıkar.
-
-## Sıradaki fikirler
-
-Maden, zor rakip boylar, gerçek arkadaşla oynama, at için uzak model.
+### 1.1 durum (24 Aralık 18:55)
+- Yeni insanlar oyunda: dag/insan.js (iskelet, etek/saç zinciri, yüz), dag/insanmal.js (malzemeler, paket açma), dag/kisi.js (kahraman, köylü, haydut, oyuncu kurar). Paketler: insan/yap_beden.py -> insan_e.json, insan_k.json; insan/yap_yuz.py -> yuz_*.json/jpg, kil_*.webp; insan/malzeme_yap.py -> kumas_c/n.jpg (20 katman).
+- Giysi araçları: insan/kumas.c (kumaş benzetimi), giysi.py, ag.py, kiyafet.py, zirh.py, tolga.py. Bakmak için insan/coklu.sh.
+- Dünya: arac/zemin2.py (zemin_c.webp 2x4x1024, zemin_n.jpg), arac/yaprak2.py (yaprak, cam, kabuk), arac/gok.py (bulut.jpg). Kaynaklar /home/claude/ext2/ph (Poly Haven, ambientCG, CC0).
+- Renk: AgX + karşıtlık (core.js Post.comp).
+- Eski alp/kahraman/alpl.glb.json artık kullanılmıyor (LIST'ten çıktı).
+- Kaldı: tuş düzenleyici, çanta sürükle bırak, gerçek sesler, ayak izi, SSAO, deneme, APK 1.1.
+- [20:0x] 1.1 devam: ot fotoğraf kartları (arac/ot.py), hava olayları (dag/hava.js: yağmur, su birikintisi, şimşek, gökkuşağı, tipi, kum fırtınası; O.havaDegis('yagis'|'acik')), gerçek kayıt sesler (arac/sesler.py -> adim.mp3 sesler.mp3 + döngüler + sesler.json; dag/ses.js: O.adimAt, O.nalAt, ayak izi, soluk, yankı), kın (dag/kin.js), çanta + sandık (dag/canta.js; NPC Ambarcı Ayça, K.sandik), tuş düzenleyici (dag/duzen.js; ayar: Tuşları düzenle; store ns-duzen). Denemeler: ct.mjs (çanta), dz.mjs (tuşlar), hr.mjs (hareket + ses listesi), hy.mjs (yaratık yakın).
+- SIRADA: hayvanları gerçekçi yap (ext2/obj: Objaverse CC-BY modelleri; seçilen: ku7 kurt @buttacciotari, domuz1 @polynudj, ay7 ayı @alexdragannikoli, a1 at @artylobster), kısa kürk katmanları; sonra deneme, canlı, APK 1.1.
+- [20:38] CANLI 1.1: sürüm 1798133882-c975 (slug c7a0ea51...). Hayvanlar yeni: hayvan/*.py (yap paket kurt ayi domuz at boya_* kosum doku) -> assets/hay_*.json + kurk.webp yele.webp; dag/hayvan.js (kürk katmanları, renk çeşitleri ORTU, kilGiydir örümcek/karakoncolos), dort.js Kind4 yeni paketle. Denemeler: hz.mjs (K=[{t,r,a,d,v,at}]), sf.mjs (soylar), sp.mjs (pelerin, kanat), kn.mjs (kın), yy.mjs (yol). Bot tüm oyunu 99 dk, 0 ölüm bitirdi; fz 4 tohum + fz2 hatasız. lib/core.js = dag/core.js yapıldı. Kapak: test/kapak3.mjs. SIRADA: APK 1.1, GitHub, sohbete gönder.
+- [20:55] 1.1 SON: canlı 1798134792-f9f0, GitHub main 5f1271f, indir dalı 1.1 (surumKod 2, sha 9c8aed5c). Satıcılar bağdaş kurar ('meditate' klibi; /tmp/k_hepsi.json yoksa node insan/klip_dok.mjs ile yeniden dök), yer.js ck yakın çayır rengi, yol.js varilir (sarp adacıktan çıkış), kin.js (kabza ağı, önden geçen yol). Yedek: yedek/dag_11son. Sonraki fikirler: tepegöz, iskelet, ejderha, ayaz modellerini gerçekçi yap; pazarcı çeşitleri; Zor rakip boylar; room ile arkadaşla oynama.
+- [01:2x 25 Ara] 1.2: gerçek ağaç/ot (agac/*.py, dal.c, dag/agac.js, bitki.js yeniden). Sıradaki: orman zemini, çöl/kar/volkan, dağ, gök, ışık.
+- [25 Ara] 1.2 sürüyor: ufuk() Kaçkar sıradağları (arac/dag_yap.py), duman(), yumuşak dağlar (arac/yumusat.c damla.c), lav inceldi. Yedekler yedek/yer_11.json yer2_11.jpg bitki_11.js ot_11.webp.
+- kin.js: kın yeni oval kılıf; insan.js salin: etek ucu açı sınırı. Bot denemesi dagbot/ kopyasında (/tmp/bot_alp.log).
+- [01:45 25 Ara] 1.2 CANLI: 1798152266-8663. Sırada APK 1.2 (surumKod 3), GitHub.

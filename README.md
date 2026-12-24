@@ -4,7 +4,7 @@
 
 Bozkırda geçen 3D açık dünya RPG. Bir obadan çıkarsın, atına biner, kasılır, silahını basar, Yada Taşı kırar, boyunu kurup sancak savaşına girersin. Dört soy var: Alp, Okçu, Kam, Lanetli.
 
-1.1 sürümünde insanlar, hayvanlar, zemin, gök ve sesler baştan yapıldı. Tuşların yeri ve boyu değişir, çantada eşya sürüklenir, hava yağar açar.
+1.2 sürümünde dünya baştan yapıldı: ağaçlar, çalılar, otlar ve kayalar gerçek taramalardan, ufukta Kaçkarların yükseklik verisinden sıradağlar. Koşu dik, çimler koşarken belirmez. 1.1 ile insanlar, hayvanlar ve sesler yenilenmişti.
 
 Tek kişiliktir. Obada ve bozkırda gördüğün öbür oyuncular yapaydır.
 
@@ -71,7 +71,9 @@ Uygulama kabuğunun denemeleri: `./gradlew :app:testReleaseUnitTest`. APK'nın i
 - Alegreya SC, Alegreya Sans yazı tipleri (SIL Open Font License)
 - İnsan bedeni, yüz, saç ve sakal: [MakeHuman](http://www.makehumancommunity.org) çekirdek ve topluluk paketleri (CC0)
 - İnsan hareketleri: [Mesh2Motion](https://mesh2motion.org) (CC0). İskelet ve devlerin hareketleri: [KayKit](https://kaylousberg.com), Kay Lousberg (CC0)
-- Zemin, kaya, gök, ağaç ve kumaş dokuları: [Poly Haven](https://polyhaven.com), [ambientCG](https://ambientcg.com) (CC0)
+- Ağaç, çalı, ot ve kaya taramaları: [Poly Haven](https://polyhaven.com) (CC0): Pine Tree 01, Fir Tree 01, Fir Sapling, Island Tree 01 ve 02, Tree Small 02, Searsia Burchellii, Searsia Lucida, Quiver Tree 01, Shrub 02, Wild Rooibos Bush, Fern 02, Grass Medium 01 ve 02, Celandine, Dandelion, Nettle, Weed Plant 02, Rock Moss Set, Boulder 01, Namaqualand Boulder 02. `agac/` klasöründeki betikler bunları telefona uygun dal kartlarına çevirir
+- Ufuktaki dağların yükseklik verisi: [Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) (Mapzen), SRTM ve GMTED2010, U.S. Geological Survey izniyle
+- Zemin, gök ve kumaş dokuları: [Poly Haven](https://polyhaven.com), [ambientCG](https://ambientcg.com) (CC0)
 - Ses kayıtları: [freesound.org](https://freesound.org), hepsi CC0. Kayıt numaraları `arac/sesler.py` içinde
 - Kurt, "[Wolf](https://sketchfab.com/3d-models/6e3e38b674474dc8877a051e7c5794d7)", Tari Buttaccio ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). İskelet, kürk, renk ve göz eklendi. Ayı da bu ağdan yeniden biçimlendirildi
 - Yaban domuzu, "[Boar](https://sketchfab.com/3d-models/fdd9a3b960994ee3938f3ae45c2bcb37)", Polynudj ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). Duruşu düzeltildi, iskelet, kürk ve diş eklendi

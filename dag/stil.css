@@ -137,3 +137,5 @@ body:not(.apk) .uyg{display:none!important}.kart,.pn{transition:translate .18s}#
 
 #emek{margin:10px 0 2px;font-size:14px;opacity:.85}#emek summary{cursor:pointer;min-height:32px;display:flex;align-items:center}#emek p{margin:4px 0 8px;line-height:1.45;max-width:60ch}
 #emek summary::before{content:'▸';margin-right:7px}#emek[open] summary::before{content:'▾'}
+
+#menu,#gorevkutu,#ben,#sagust,#alt,#exp,#pad{transition:opacity .9s}body.sakin:not(.duzende) #menu{opacity:.30}body.sakin:not(.duzende) #gorevkutu{opacity:.50}body.sakin:not(.duzende) #ben{opacity:.55}body.sakin:not(.duzende) #sagust{opacity:.72}body.sakin:not(.duzende) #alt,body.sakin:not(.duzende) #pad,body.sakin:not(.duzende) #exp{opacity:.42}.touch #bolgead b{font-size:clamp(24px,3.7vw,44px)}.touch #bolgead span{font-size:14.5px}
