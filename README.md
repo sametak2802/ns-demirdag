@@ -4,6 +4,8 @@
 
 Bozkırda geçen 3D açık dünya RPG. Bir obadan çıkarsın, atına biner, kasılır, silahını basar, Yada Taşı kırar, boyunu kurup sancak savaşına girersin. Dört soy var: Alp, Okçu, Kam, Lanetli.
 
+1.1 sürümünde insanlar, hayvanlar, zemin, gök ve sesler baştan yapıldı. Tuşların yeri ve boyu değişir, çantada eşya sürüklenir, hava yağar açar.
+
 Tek kişiliktir. Obada ve bozkırda gördüğün öbür oyuncular yapaydır.
 
 <br clear="left">
@@ -28,11 +30,12 @@ Tarayıcıda açtığın bir karakteri taşımak için iki tarafta da başlıkta
 | `android/` | Telefon uygulaması. Tek ekran: `AnaEkran.kt` |
 | `kutuphane/` | APK'nın içine giren three.js 0.187 ve Alegreya yazı tipleri |
 | `lib/core.js` | Oyun motoru. Değişince `python3 build.py dag` ile `dag/core.js` olur |
-| `blender/`, `arac/`, `audio/` | Modelleri, araziyi, simgeleri ve sesleri üreten betikler |
+| `insan/`, `hayvan/` | İnsanları, kıyafetleri ve hayvanları hazırlayan betikler |
+| `blender/`, `arac/`, `audio/` | Yapıları, araziyi, dokuları, simgeleri, müziği ve sesleri üreten betikler |
 | `test/` | Playwright ile sahne ve oynayış denemeleri |
 | `NOTLAR.md` | Çalışma notları: ne nerede, hangi deneme neye yarar |
 
-Oyun içindeki başlıca modüller: `oyun.js` (kurulum, kamera, görevler, döngü), `savas.js` (dövüş), `soy.js` ve `lanet.js` (soyların becerileri), `yer.js`, `bitki.js`, `dunya.js` (arazi, bitki, gök), `koy.js` (oba), `boy.js` (boy ve sancak savaşı), `otoav.js` (oto av), `veri.js` (bütün sayılar: yaratık, eşya, beceri, görev), `kabuk.js` (uygulama köprüsü, karakter taşıma).
+Oyun içindeki başlıca modüller: `oyun.js` (kurulum, kamera, görevler, döngü), `savas.js` (dövüş), `soy.js` ve `lanet.js` (soyların becerileri), `yer.js`, `bitki.js`, `dunya.js` (arazi, bitki, gök), `koy.js` (oba), `boy.js` (boy ve sancak savaşı), `otoav.js` (oto av), `insan.js` ve `kisi.js` (insanlar), `hayvan.js` ve `dort.js` (hayvanlar, kürk), `hava.js` (yağmur, tipi), `ses.js` (adım ve doğa sesleri), `canta.js` (çanta, sandık), `duzen.js` (tuş yerleri), `veri.js` (bütün sayılar: yaratık, eşya, beceri, görev), `kabuk.js` (uygulama köprüsü, karakter taşıma).
 
 ## Bilgisayarda çalıştır
 
@@ -66,5 +69,11 @@ Uygulama kabuğunun denemeleri: `./gradlew :app:testReleaseUnitTest`. APK'nın i
 
 - [three.js](https://threejs.org) (MIT)
 - Alegreya SC, Alegreya Sans yazı tipleri (SIL Open Font License)
-- İnsan iskeleti ve hareketleri: [KayKit](https://kaylousberg.com) Adventurers ve Skeletons paketleri, Kay Lousberg (CC0)
-- Modeller, arazi, dokular, müzik ve sesler bu oyun için betiklerle üretildi
+- İnsan bedeni, yüz, saç ve sakal: [MakeHuman](http://www.makehumancommunity.org) çekirdek ve topluluk paketleri (CC0)
+- İnsan hareketleri: [Mesh2Motion](https://mesh2motion.org) (CC0). İskelet ve devlerin hareketleri: [KayKit](https://kaylousberg.com), Kay Lousberg (CC0)
+- Zemin, kaya, gök, ağaç ve kumaş dokuları: [Poly Haven](https://polyhaven.com), [ambientCG](https://ambientcg.com) (CC0)
+- Ses kayıtları: [freesound.org](https://freesound.org), hepsi CC0. Kayıt numaraları `arac/sesler.py` içinde
+- Kurt, "[Wolf](https://sketchfab.com/3d-models/6e3e38b674474dc8877a051e7c5794d7)", Tari Buttaccio ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). İskelet, kürk, renk ve göz eklendi. Ayı da bu ağdan yeniden biçimlendirildi
+- Yaban domuzu, "[Boar](https://sketchfab.com/3d-models/fdd9a3b960994ee3938f3ae45c2bcb37)", Polynudj ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). Duruşu düzeltildi, iskelet, kürk ve diş eklendi
+- At, "[1801005 - Ping Pong](https://sketchfab.com/3d-models/f753ec2a20c24063ac0b9bccd04329b2)", Arty Lobster ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). Sadeleştirildi, iskelet, yele, kuyruk ve koşum eklendi
+- Yapılar, arazi, silahlar, zırhlar, öbür yaratıklar ve müzik bu oyun için betiklerle üretildi

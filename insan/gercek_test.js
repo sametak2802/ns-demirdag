@@ -1,0 +1,7 @@
+import * as IM from '/dag/insanmal.js';
+export async function kisi({ J, dk, THREE, Tur, o }) {
+  const K = o.klasor || '/tmp/yz/', im = async (u, y) => { const i = new Image(); i.src = u; await i.decode(); const t = new THREE.Texture(i); t.flipY = true; t.needsUpdate = true; return t; }, iv = async u => { const i = new Image(); i.src = u; await i.decode(); return i; };
+  IM.DOK.c = IM.dokuDizi(await iv('/dag/assets/kumas_c.jpg')); IM.DOK.n = IM.dokuDizi(await iv('/dag/assets/kumas_n.jpg')); const nz = new THREE.DataTexture(Uint8Array.from({ length: 64 * 64 * 4 }, () => 90 + Math.random() * 75), 64, 64); nz.wrapS = nz.wrapT = THREE.RepeatWrapping; nz.magFilter = nz.minFilter = THREE.LinearFilter; nz.needsUpdate = true;
+  const jb = await J(K + (o.beden || 'insan_e') + '.json'), S = await IM.paketAc(jb), y = o.yuz || 'alp', jy = await J(K + 'yuz_' + y + '.json'), Y = await IM.paketAc(jy), l = o.lod || 0;
+  const g = IM.birles((o.parca || ['kaftan']).map(k => S[k]), jb.MAL, o.ov || {})[l]; const P = [{ geo: g, mat: IM.kumasM(nz), ad: 'kiyafet', boya: 1 }, { geo: IM.tekParca(Y.ten)[l], mat: IM.tenM(await im(K + 'yuz_' + y + '.jpg')), ad: 'ten' }]; if (Y.kil) P.push({ geo: IM.tekParca([Y.kil, o.sacsiz ? null : Y.sac], 1)[l], mat: IM.kilM(await im(K + 'kil_' + y + '.webp')), ad: 'kil' }); console.log('#ucgen ' + P.map(p => p.ad + ' ' + p.geo.index.count / 3)); return { tur: new Tur(jb.tur), je: { ...jy.je, ...((o.parca || []).map(k => jb.JEek?.[k]).find(Boolean) || {}) }, parca: P };
+}

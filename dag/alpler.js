@@ -1,15 +1,14 @@
 // alpler.js: obanın öbür alpleri (yapay oyuncular). Pazar tezgâhları, bozkırda avlananlar, grup, düello, sohbet
 import * as THREE from 'three';
-import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { V, clamp, damp, rnd, pick, angDiff, smooth } from './core.js';
 import { O } from './ortak.js';
 import { ESYA, CARP, SOY, MALZ, YUVA, RUH } from './veri.js';
 import { efsunUret, esTip, uyar } from './esya.js';
-import { Kind, Char } from './karakter.js';
 import { Char4 } from './dort.js';
-import { tekM, tekGeo } from './malzeme.js';
 import { me, mobs, canli, olc, yuruMe, alpVur, obek, yara, uyari, silahYap } from './savas.js';
-import { YayTut, okAt, biner } from './soy.js';
+import { YayTut, okAt, biner, DAVUL, SADAK } from './soy.js';
+import { listeKind, yeniInsan, esyaAg, esyaM } from './kisi.js';
+import { KADINYURU } from './insan.js';
 import { ring, puff, spark, zemin, yildirim, crack, num } from './efekt.js';
 import { yolBul } from './yol.js';
 import { savunHedef, savunYer } from './baskin.js';
@@ -26,7 +25,7 @@ const SOZ = {
   gel: ['Geliyorum', 'Tamamdır, arkandayım', 'Hadi gidelim'], git: ['Sağ ol, iyi avlar', 'Görüşürüz'], selam: ['Selam {ad}', 'Aleyküm selam {ad}', 'Oo {ad}, nasılsın'], boy: ['Hayırlı olsun, sancağımız dalgalansın', 'Tamga yakışmış be {ad}', 'Boyumuz var artık, Allah utandırmasın'], boyk: ['Nasıl dövüştük ama', 'Helal olsun {ad}, sancağı bırakmadın', 'O sancağı bir daha göremezler'], boym: ['Olsun, rövanşı alırız', 'Sancağı iyi koruyamadık', 'Şerbet alıp gene gelelim'], hayir: ['Şimdi olmaz, kasılıyorum', 'Seviyen bana uzak, sonra']
 };
 /* ---------- Görünüşler ---------- */
-export const DM = (B) => { const p = V().setFromMatrixPosition(B.matrixWorld); return M4().makeTranslation(p.x - .03, p.y + .075, p.z).multiply(M4().makeRotationX(-Math.PI / 2)).multiply(M4().makeRotationZ(-1.57)).multiply(M4().makeScale(.92, .92, .92)); }, SM = (B) => { const p = V().setFromMatrixPosition(B.matrixWorld); return M4().makeTranslation(p.x - .235, p.y - .02, p.z - .05).multiply(M4().makeRotationFromEuler(new THREE.Euler(-.42, 1.35, .16))); };
+export const DM = B => DAVUL(B), SM = B => SADAK(B); // tembel: döngüsel içe aktarmada üst düzeyde kullanılmaz
 export const KM = (a, b, k) => ({ kumas1: [a, .92, 0, 0, 1], kumas2: [b, .92, 0, 0, 1], ...(k ? { kurk: [k, .95, 0, 0, 3] } : {}) });
 export const GOR = {
   a1: { soy: 'alp', sv: 1, L: ['ten', 'sac1', 'z1'], el: [['kilic2']], r: KM(0x5a2a1c, 0x3a4a34) }, a2: { soy: 'alp', sv: 9, L: ['ten', 'sac2', 'sakal', 'm2', 'z2'], el: [['kilic4']], r: KM(0x2c4a60, 0x7a2a1c) }, a3: { soy: 'alp', sv: 15, L: ['ten', 'sac1', 'z2', 'kurkomuz'], el: [['balyoz2']], bal: 1, r: KM(0x3c3a2a, 0x6a4a1c, 0x5a4634) }, a4: { soy: 'alp', sv: 28, L: ['ten', 'sac2', 'm4', 'z4'], el: [['kilic6']], r: KM(0x22405a, 0x1c3a5a) }, a5: { soy: 'alp', sv: 40, L: ['ten', 'sac2', 'm5', 'z5'], el: [['balyoz5']], bal: 1, r: KM(0x3a1410, 0x2a1a14) },
@@ -34,7 +33,7 @@ export const GOR = {
   o1: { soy: 'okcu', sv: 1, L: ['ten', 'sac1', 'm1', 'z1'], el: [['sadak', 'hips', SM]], yay: 'yay2', r: KM(0x2f4a2a, 0x6e4d26) }, o2: { soy: 'okcu', sv: 12, L: ['ten', 'ortu', 'z2'], el: [['sadak', 'hips', SM]], yay: 'yay4', kiz: 1, r: { ...KM(0x7a2440, 0xc08a3a), ten: [0xcf9a74, .56, 0, 0, 0] } }, o3: { soy: 'okcu', sv: 27, L: ['ten', 'sac2', 'm2', 'z4'], el: [['sadak', 'hips', SM]], yay: 'yay6', r: KM(0x28405a, 0x8a6a3a) },
   k1: { soy: 'kam', sv: 1, L: ['ten', 'sac1', 'sakal', 'cuppe', 'muska'], el: [['asa2'], ['davul', 'handslotl', DM]], r: KM(0x3a2a5a, 0x9a6a2a) }, k2: { soy: 'kam', sv: 14, L: ['ten', 'ortu', 'cuppe', 'kurkomuz', 'muska'], el: [['asa3'], ['davul', 'handslotl', DM]], kiz: 1, r: { ...KM(0x2a5a5a, 0xc8bca0, 0xd8d2c8), ten: [0xcb946e, .56, 0, 0, 0] } }, k3: { soy: 'kam', sv: 30, L: ['ten', 'sac2', 'sakal', 'cuppe', 'kurkomuz', 'muska'], el: [['asa6'], ['davul', 'handslotl', DM]], r: { ...KM(0x1c2c54, 0x7a2418, 0xa8a098), sac: [0xc8c4bc, .8, 0, 0, 0] } }
 };
-const KH = {}, havuz = {}; function chAl(g) { const G = GOR[g]; let c = havuz[g]?.pop(); if (!c) { const k = KH[g] = KH[g] || new Kind(O.A, G.L.map(x => ['alp', x]), () => tekM(O.noise, { cift: 1 }), { tek: G.r, el: G.el, kol: .42 }); c = new Char(k, G.kiz ? .94 : 1); if (G.yay) { const y = new THREE.Group(), q = KH[G.yay] = KH[G.yay] || tekGeo(O.SX[G.yay], {}, mergeGeometries), m = new THREE.Mesh(q, tekM(O.noise, {})); m.castShadow = true; y.add(m); c.yt = new YayTut(y, G.yay); } O.W.s.add(c.g); } c.g.visible = true; if (c.yt) c.yt.B.visible = true; return c; }
+const KH = {}, havuz = {}, ERY = ['n1', 'n3', 'alp', 'n2', 'okcu', 'n4'], KIZY = ['k1', 'k2']; function chAl(g) { const G = GOR[g]; let c = havuz[g]?.pop(); if (!c) { let q = 0; for (const x of g) q = q * 31 + x.charCodeAt(0) >>> 0; const k = KH[g] = KH[g] || listeKind(G.L, G.r, { kiz: G.kiz, yuz: G.yuz || (G.lan ? 'lanetli' : G.soy === 'kam' && !G.kiz ? 'kam' : (G.kiz ? KIZY : ERY)[q % (G.kiz ? 2 : 6)]), cepken: q & 1, el: G.el }); c = yeniInsan(k, 1); if (G.yay) { const y = new THREE.Group(), m = new THREE.Mesh(esyaAg(G.yay), esyaM()); m.castShadow = true; y.add(m); c.yt = new YayTut(y, G.yay); } O.W.s.add(c.g); } c.g.visible = true; if (c.yt) c.yt.B.visible = true; return c; }
 export const adUret = k => pick(ON) + pick(k ? KIZ : ER) + pick(EK), VC = { alp: [['1H_Melee_Attack_Slice_Diagonal', 1.5, .42, .84], ['1H_Melee_Attack_Chop', 1.6, .58, .96], ['1H_Melee_Attack_Slice_Horizontal', 1.5, .28, .78]], bal: [['2H_Melee_Attack_Slice', 1.15, .42, .95], ['2H_Melee_Attack_Chop', 1.4, .84, 1.36]], kam: [['Spellcast_Shoot', 1.6, .44, .90]] };
 const RENKK = { alp: [2.2, 2, 1.7], okcu: [1.5, 1.35, 1], kam: [1.2, 2.6, 7] };
 /* ---------- Bir alp ---------- */
@@ -54,7 +53,7 @@ class Alp {
   kare(dt) { // hareket ve görüntü
     const c = this.ch, uz = this.p.distanceTo(O.cam.position), n = uz > 60 ? 3 : uz > 34 ? 2 : 1; this.sz = Math.max(0, this.sz - dt); this.hz = damp(this.hz, this.hd || 0, this.bin ? 2.4 : 9, dt); if (this.hz > .05) { this.v.copy(ILERI(this.yaw)).multiplyScalar(this.hz); yuruMe(this.p, this.v, dt, this.bin ? .7 : .35); } this.p.y = damp(this.p.y, yer(this.p.x, this.p.z), 16, dt || .016); this.bk = (this.bk || 0) + dt; if ((O.kn + this.i) % n) return; const q = this.bk; this.bk = 0;
     if (this.bin) { const a = this.atC; a.g.position.copy(this.p); a.yaw = this.yaw; a.don = clamp(angDiff(this.oy ?? this.yaw, this.yaw) / Math.max(q, .01) * .3, -1, 1); this.oy = this.yaw; a.update(q, this.hz, yer); c.yaw = this.yaw; c.alt('a:Sit_Chair_Idle'); c.play('u:Sit_Chair_Idle', { fade: .18 }); a.bone('gogus', tmp); c.g.position.copy(tmp); c.g.rotation.x = 0; c.update(q, false); biner(c, a, this.yaw, !c.yt); if (c.yt) c.yt.poz(c, q, this); if ((this.ns = (this.ns || 0) + this.hz * q) > 3) { this.ns = 0; O.S.at('nal', this.p, O.cam, { vol: .4, ref: 9, jitter: .15 }); puff(this.p, 2, .8, zemin(this.p.x, this.p.z)); } return; }
-    if (this.st === 'serbest') { const v = this.hz; if (v > .6) c.play(v > 5.2 ? 'Running_B' : v > 2.4 ? 'Running_A' : 'Walking_A', { speed: v > 5.2 ? v / 6 : v > 2.4 ? v / 4.6 : v / 1.7, fade: .16 }); else c.play(this.otur ? 'Sit_Floor_Idle' : this.bal && this.dov > 0 ? '2H_Melee_Idle' : this.dov > 0 && !c.yt ? 'Idle_Combat' : this.i % 2 ? 'Idle' : 'Idle_B', { fade: .22 }); }
+    if (this.st === 'serbest') { const v = this.hz; c.konus = this.sz > 0; c.bakT = uz < 22 && this.p.distanceTo(me.p) < 7 && this.dov <= 0 ? tmp.copy(me.p).setY(me.p.y + 1.55).clone() : null; if (v > .3) c.yuru(v, { fade: .2, takim: this.kiz ? KADINYURU : undefined }); else c.play(this.otur ? 'Sit_Floor_Idle' : this.bal && this.dov > 0 ? '2H_Melee_Idle' : this.dov > 0 && !c.yt ? 'Idle_Combat' : this.i % 2 ? 'Idle' : 'Idle_B', { fade: .22 }); }
     if (this.lan && uz < 26 && this.st !== 'ol' && Math.random() < .5) { c.b.handl.localToWorld(tmp.set(rnd(-.03, .03), rnd(.02, .16), rnd(-.03, .03))); O.P.emit(tmp.clone(), V(rnd(-.1, .1), rnd(.5, 1), rnd(-.1, .1)), { type: 5, life: .45, s0: rnd(.12, .22), s1: .03, c0: [2.9, .72, .085], c1: [.75, .06, .01], a: .62, op: .35 }); }
     c.g.position.copy(this.p); const yw = c.yt && !this.otur ? -.95 * c.yt.B.w : 0; c.yaw += angDiff(c.yaw, this.yaw + yw) * (1 - Math.exp(-16 * q)); c.update(q, this.st !== 'ol'); if (c.yt) c.yt.poz(c, q, this);
   }

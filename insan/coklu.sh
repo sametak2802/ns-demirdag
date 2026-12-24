@@ -1,0 +1,4 @@
+#!/bin/bash
+# coklu.sh cikti.jpg parca1 parca2 ... : her kıyafet listesi için bir satır
+o=$1; shift; i=0; L=""; for p in "$@"; do node insan/bak.mjs /tmp/ck_$i.jpg "{\"mod\":\"/insan/gercek_test.js\",\"gen\":1500,\"yuk\":470,\"sutun\":${SUT:-4},\"klasor\":\"${KL:-/tmp/yz/}\",\"yuz\":\"${YUZ:-alp}\",\"beden\":\"${BED:-insan_e}\",\"lod\":${LOD:-0},\"sacsiz\":${SACSIZ:-0},\"ov\":${OV:-{\}},\"parca\":[$p],\"L\":${LL:-[{\"k\":\"Idle\",\"a\":0.4,\"d\":3.0,\"y\":1.0\},{\"k\":\"Idle\",\"a\":0.1,\"d\":1.5,\"y\":1.35,\"e\":0.05,\"f\":34\},{\"k\":\"Idle\",\"a\":3.4,\"d\":2.6,\"y\":1.1\},{\"k\":\"Kos\",\"t\":0.1,\"a\":1.2,\"d\":3.4,\"oyn\":1,\"v\":4.7\}]}}" 2>&1 | grep -v "404\|ucgen"; L="$L /tmp/ck_$i.jpg"; i=$((i+1)); done; python3 -c "
+import cv2,numpy as np,sys; cv2.imwrite(sys.argv[1],np.vstack([cv2.imread(p) for p in sys.argv[2:]]),[1,90])" $o $L

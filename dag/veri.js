@@ -120,6 +120,7 @@ export const BEC = [...BECS.alp]; export const becKur = K => { BEC.splice(0, BEC
 /* ---------- Köylüler ---------- */
 export const NPC = [
   { id: 'kam', ad: 'Bilge Kam', x: -7, z: 322, y: .6, m: 'kam', is: ['ruh'] }, { id: 'demirci', ad: 'Demirci Usta', x: 27, z: 338, y: -1.9, m: 'demirci', is: ['bas', 'silah'] }, { id: 'zirhci', ad: 'Zırhçı Umay', x: 20, z: 315, y: -1.2, m: 'zirhci', is: ['zirh', 'boya'] }, { id: 'otaci', ad: 'Otacı Selcen', x: -25, z: 341, y: 1.5, m: 'otaci', is: ['pot'] }, { id: 'tuccar', ad: 'Tüccar Bamsı', x: -20, z: 352, y: 2.2, m: 'tuccar', is: ['taki'] }, { id: 'seyis', ad: 'Seyis Yelten', x: 10, z: 360, y: 3.0, m: 'seyis', is: ['at'] },
+  { id: 'ambar', ad: 'Ambarcı Ayça', x: 13.6, z: 352.2, y: -2.45, m: 'ambar', is: ['sandik'] },
   { id: 'boybey', ad: 'Boybeyi Kutluğ', x: 9.4, z: 313.1, y: -1.57, m: 'boybey', is: ['boy'] },
   { id: 'kervan', ad: 'Kervancı Sencer', x: -6.4, z: 296, y: 1.57, m: 'kervan', is: ['yol'] },
   { id: 'balikci', ad: 'Balıkçı Toygar', x: 125.2, z: 459.2, y: -2.2, m: 'balikci', is: ['balik'] },

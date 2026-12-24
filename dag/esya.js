@@ -6,7 +6,8 @@ export const CN = 45, YENI = (ad, soy = 'alp', yuva = 0) => ({ v: 2, ad, soy, yu
 export const esTip = t => t && 'silah zirh kask kolye bilezik cizme'.includes(t);
 export const adi = e => ESYA[e.id].ad + (RUH[e.id] ? ' +' + (e.a || 0) : e.a ? '+' + e.a : '');
 export const renk = e => { const t = ESYA[e.id].tip; if (t === 'ruhtasi') return ['r-mavi', 'r-mavi', 'r-mor', 'r-yedi', 'r-dokuz'][e.a || 0]; if (!esTip(t)) return t === 'kagit' ? 'r-mor' : t === 'pot' ? 'r-pot' : 'r-boz'; const n = (e.e || []).length; return e.a >= 9 ? 'r-dokuz' : e.a >= 8 ? 'r-sekiz' : e.a >= 7 ? 'r-yedi' : n >= 3 ? 'r-mor' : n >= 1 ? 'r-mavi' : 'r-ak'; };
-export function ekle(id, n = 1, a = 0, e = null) { const K = O.K, C = K.canta, y = ESYA[id].y || 1; if (y > 1) for (const s of C) if (s && s.id === id && s.n < y) { const q = Math.min(n, y - s.n); s.n += q; n -= q; if (n <= 0) return true; } while (n > 0) { const i = C.indexOf(null); if (i < 0) return false; const q = Math.min(n, y); C[i] = { id, n: q, a, ...(e && e.length ? { e } : {}) }; n -= q; } return true; }
+export const YENIE = new WeakSet(); // yeni gelen eşya: çantada parlar
+export function ekle(id, n = 1, a = 0, e = null) { const K = O.K, C = K.canta, y = ESYA[id].y || 1; if (y > 1) for (const s of C) if (s && s.id === id && s.n < y) { const q = Math.min(n, y - s.n); s.n += q; n -= q; if (n <= 0) return true; } while (n > 0) { const i = C.indexOf(null); if (i < 0) return false; const q = Math.min(n, y); C[i] = { id, n: q, a, ...(e && e.length ? { e } : {}) }; YENIE.add(C[i]); n -= q; } return true; }
 export const say = id => O.K.canta.reduce((s, e) => s + (e && e.id === id ? e.n : 0), 0);
 export function harca(id, n = 1) { if (say(id) < n) return false; const C = O.K.canta; for (let i = 0; i < C.length && n > 0; i++) if (C[i] && C[i].id === id) { const q = Math.min(n, C[i].n); C[i].n -= q; n -= q; if (C[i].n <= 0) C[i] = null; } return true; }
 export const bosluk = () => O.K.canta.filter(e => !e).length;

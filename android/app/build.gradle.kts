@@ -6,8 +6,8 @@ plugins {
 }
 
 // Sürüm: her yeni APK'da ikisini de artır. Kod artmazsa telefon üstüne kurmaz.
-val surumAd = "1.0"
-val surumKod = 1
+val surumAd = "1.1"
+val surumKod = 2
 
 // İmza bilgisi depoda durmaz: imza.properties dosyasından ya da GitHub'ın gizli değerlerinden gelir.
 // Aynı anahtarla imzalanan yeni sürüm eskisinin üstüne kurulur, kayıtlar silinmez.

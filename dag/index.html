@@ -52,6 +52,14 @@
   <label class="adl" for="ts-kod">Öbür cihazdan gelen kod</label><textarea id="ts-kod" rows="2" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="NSD-..."></textarea>
   <div class="sira"><button id="ts-yap">Yapıştır</button><button id="ts-getir">Karakteri getir</button><button id="ts-kapat">Kapat</button></div><p id="ts-son"></p></div></section>
 <section id="yenilik" hidden><div class="kart"><h2>Yenilikler</h2><ul>
+  <li><b>Gerçek insanlar</b>Yüz, saç, kaftan, zırh baştan yapıldı. Yürüyüş ve koşu gerçek insan hareketinden.</li>
+  <li><b>Gerçek hayvanlar</b>Kurt, domuz ve ayı kürklü. Atının eyeri, üzengisi, dizgini var.</li>
+  <li><b>Tuşları düzenle</b>Oyunda Ayarlar'ı aç. Tuşu sürükle, iki parmakla büyüt, istemediğini gizle, solak dizilime geç.</li>
+  <li><b>Sürükle bırak çanta</b>Eşyanın yerini değiştir, üstüne at kuşan, böl, kilitle, tek tuşla düzenle.</li>
+  <li><b>Sandık</b>Obadaki Ambarcı Ayça eşyanı saklar. 45 yer var, çantan rahatlar.</li>
+  <li><b>Hava</b>Yağmur, şimşek, gökkuşağı, kar tipisi, kum fırtınası. Yağmurda yer ıslanır, su birikir.</li>
+  <li><b>Gerçek sesler</b>Ot, kar, taş, ahşap, su: bastığın yere göre adım sesi. Kuş, rüzgâr, ateş, kalabalık.</li>
+  <li><b>Kın ve ayak izi</b>Dövüş bitince kılıç kınına girer. Karda, kumda izin kalır.</li>
   <li><b>Karakter taşı</b>Başlıktaki düğme sana bir kod verir. Kahramanın telefonda, bilgisayarda kaldığı yerden sürer.</li>
   <li class="masa"><b>Klasik fare</b>Yere tıkla yürü, yaratığa tıkla vur. Kamera sağ tuşla ya da ok tuşlarıyla döner. Ayarlardan eskisine dönersin.</li>
   <li><b>Oto av</b>T tuşu ya da çapraz kılıç düğmesi. Kahramanın kendi avlanır, şerbet içer, düşeni toplar.</li>
@@ -73,8 +81,10 @@
   <label>Yapay oyuncular<select id="a-y"><option value="1">Açık</option><option value="0">Kapalı</option></select></label>
   <label>Kare hızı<select id="a-hz"><option value="30">30, pil dostu</option><option value="60">60</option><option value="0">En yüksek</option></select></label>
   <label class="uyg">Ekran<select id="a-yon"><option value="yatay">Yatay</option><option value="dikey">Dikey</option><option value="oto">Telefona göre</option></select></label></div>
-  <div class="sira"><button id="a-tam">Tam ekran</button><button id="a-ana" hidden>Ana menü</button><button id="a-cik" class="uyg">Oyundan çık</button><button id="a-kapat" class="ana">Tamam</button></div>
+  <details id="emek"><summary>Kullanılan parçalar</summary><p>Kurt ve ayı: “Wolf”, Tari Buttaccio. Domuz: “Boar”, Polynudj. At: “1801005 - Ping Pong”, Arty Lobster. Üçü de Sketchfab, CC BY 4.0, oyun için değiştirildi. İnsanlar MakeHuman ve Mesh2Motion, dokular Poly Haven ve ambientCG, ses kayıtları freesound, iskelet hareketleri KayKit (hepsi CC0). Motor three.js (MIT). Yazı Alegreya (OFL).</p></details>
+  <div class="sira"><button id="a-duz">Tuşları düzenle</button><button id="a-tam">Tam ekran</button><button id="a-ana" hidden>Ana menü</button><button id="a-cik" class="uyg">Oyundan çık</button><button id="a-kapat" class="ana">Tamam</button></div>
 </div></section>
+<section id="duzen" hidden><div class="kts"></div><div class="dzb"><div class="dz1"><b id="dz-ad"></b><label>Boy<input id="dz-b" type="range" min=".5" max="2.2" step=".05"><u id="dz-by"></u></label><button id="dz-g">Gizle</button><button id="dz-s">Bunu sıfırla</button></div><div class="dz2"><label>Görünürlük<input id="dz-o" type="range" min=".25" max="1" step=".05"></label><button id="dz-l">Solak</button><button id="dz-h">Hepsini sıfırla</button><button id="dz-k" aria-label="Paneli aşağı ya da yukarı al">⇅</button><button id="dz-t" class="ana">Tamam</button></div><small>Tut sürükle, köşesinden ya da iki parmakla büyüt</small></div></section>
 <section id="sinema" hidden><u></u><p></p><small>Geçmek için dokun</small><i class="kr"></i></section>
 <div id="perde"></div>
 <section id="yukle"><div><b>NS Demirdağ</b><p id="yzd">Dünya yükleniyor</p><div class="bar"><i id="ybar"></i></div><p id="yb"></p></div></section>
