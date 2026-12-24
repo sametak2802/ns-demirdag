@@ -1,0 +1,6 @@
+// kaya parçaları ve dağlar: en yakın kayaları bulup çek
+export default async ({pg,shot,step,sleep})=>{ await pg.waitForFunction(()=>window.T,null,{timeout:120000});
+  await pg.evaluate(()=>{ const K=T.YENI('Samet','alp'); K.saat=.40; K.x=0; K.z=250; T.basla(K); document.querySelector('#hud').hidden=true; }); await step(20);
+  const yer=await pg.evaluate(()=>{ const L=T.O.W.bit.L[7], sec=(x,z)=>{ const k=L.filter(o=>o.s>1.3).sort((a,b)=>Math.hypot(a.x-x,a.z-z)-Math.hypot(b.x-x,b.z-z))[0]; return [k.x,k.y,k.z,k.s]; }; return [sec(60,220),sec(-420,130),sec(480,150),sec(10,-250),sec(30,-560)]; }); let i=0;
+  for(const [x,y,z,s] of yer){ await pg.evaluate(([x,y,z,s])=>{ const W=T.O.W.yer, a=.5, p=[x+Math.sin(a)*s*4.2,0,z+Math.cos(a)*s*4.2]; p[1]=Math.max(W.yuru(p[0],p[2])+1.5,y+.6); T.me.p.set(p[0]+Math.sin(a)*3,p[1],p[2]+Math.cos(a)*3); T.O.bak={p,l:[x,y+s*.5,z],f:50}; },[x,y,z,s]); await step(3); await shot('tk_'+(i++)); } 
+  for(const [p,l,f] of [[[20,3,-120],[60,70,-420],50],[[-60,3,-440],[0,60,-650],55],[[300,3,60],[560,40,60],50]]){ await pg.evaluate(([p,l,f])=>{ const y=T.O.W.yer; p[1]=y.yuru(p[0],p[2])+3; T.me.p.set(p[0],p[1]-2,p[2]); T.O.bak={p,l,f}; },[p,l,f]); await step(3); await shot('tk_'+(i++)); } };

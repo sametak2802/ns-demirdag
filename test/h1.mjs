@@ -1,0 +1,4 @@
+export default async ({pg,shot,step,sleep})=>{ await pg.waitForFunction(()=>window.T,{timeout:180000});
+  await pg.evaluate(()=>{ const D=[[0,0],[2.6,.2],[5.6,0],[9.4,0]]; T.CH.forEach((c,i)=>{ const x=-4+D[i][0], z=338; c.g.position.set(x,T.W.yer.h(x,z),z); c.yaw=.9; }); BAK([2,1.5,344.5],[.6,.8,338],52,.34); }); await step(6); await shot('y_dur');
+  for(const [n,v] of [['y_yuru',[1.2,1.2,1.4,1.6]],['y_tiris',[2.6,2.6,3,3.6]],['y_kos',[7,6.5,8,12]]]){ await pg.evaluate(v=>{ T.CH.forEach((c,i)=>{ c.v0=v[i]; c.yaw=Math.PI/2; c.v=v[i]; c.ph=.1; }); BAK([.6,1.1,345],[.6,.8,338],52,.34); },v); await step(9); await shot(n+'1'); await step(4); await shot(n+'2'); }
+  await pg.evaluate(()=>{ T.CH.forEach((c,i)=>{ c.v0=0; c.v=0; c.yaw=.9; c.saldir(['isir','vur','pence','saha'][i],1); }); BAK([2,1.5,344.5],[.6,.8,338],52,.34); }); await step(12); await shot('y_sal'); };

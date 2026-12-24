@@ -1,0 +1,10 @@
+// telefonda dokunma: kişi, yaratık, eşya
+export default async ({pg,shot,step,sleep})=>{ await pg.waitForFunction(()=>window.T,null,{timeout:120000});
+  const d=()=>pg.evaluate(()=>{ const m=T.me,o=T.O.oto; return JSON.stringify({p:[+m.p.x.toFixed(1),+m.p.z.toFixed(1)],yaw:+T.cm.yaw.toFixed(2),oto:o&&[o.h.x|0,o.h.z|0,o.P.length,o.kl],h:m.hedef&&m.hedef.y.ad+' '+Math.round(m.hedef.hp),pen:T.UI.pencereAcik(),tch:T.inp.touch,d:Object.keys(T.inp.d).filter(k=>T.inp.d[k])}); });
+  const pr=(js)=>pg.evaluate((js)=>{ const v=T.V(...eval(js)); v.project(T.O.cam); return [(v.x*.5+.5)*T.O.E.w,(-v.y*.5+.5)*T.O.E.h]; },js);
+  await pg.evaluate(async()=>{ T.fareSec(1); const K=T.YENI('Samet','alp'); K.sv=12; K.saat=.42; K.x=0; K.z=345; K.giy.silah={id:'k3',n:1,a:3}; T.inp.touch=true; document.body.classList.add('touch'); T.basla(K); T.hesap(); T.me.hp=T.O.D.can; T.O.giyin(); }); await step(40); console.log('baş',await d());
+  await pg.evaluate(()=>{ const n=T.O.npc.find(n=>n.id==='kam'); window.N=n; T.cm.yaw=Math.atan2(-(n.p.x-T.me.p.x),-(n.p.z-T.me.p.z)); }); await step(20); let q=await pr('[N.p.x,N.p.y+1.1,N.p.z]'); console.log('kişi',q.map(v=>v|0)); await pg.touchscreen.tap(...q); for(let i=0;i<16;i++){ await step(15); if(JSON.parse(await d()).pen) break; } console.log('konuşma',await d()); await step(1); await shot('ft_1'); await pg.evaluate(()=>T.UI.kapat());
+  await pg.evaluate(()=>{ T.me.p.set(60,0,228); T.me.p.y=T.O.W.yer.yuru(60,228); T.cm.first=1; }); await step(300); await pg.evaluate(()=>{ const f=T.SV.mobs.filter(f=>f.st!=='ol'&&!f.dusuyor).sort((a,b)=>a.p.distanceTo(T.me.p)-b.p.distanceTo(T.me.p))[0]; window.F=f; T.cm.yaw=Math.atan2(-(f.p.x-T.me.p.x),-(f.p.z-T.me.p.z)); }); await step(8); q=await pr('[F.p.x,F.p.y+.6,F.p.z]'); await pg.touchscreen.tap(...q); for(let i=0;i<16;i++){ await step(15); if(i%4===2) console.log(' vuruyor',await d()); if(await pg.evaluate(()=>F.st==='ol')) break; } console.log('öldü mü',await pg.evaluate(()=>F.st),await d()); await shot('ft_2');
+  // boş yere kısa dokunuş yürütmemeli
+  await pg.touchscreen.tap(700,120); await step(10); console.log('boş dokunuş',await d());
+};

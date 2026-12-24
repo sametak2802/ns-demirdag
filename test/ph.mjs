@@ -1,0 +1,6 @@
+// telefonda yeni pencereler: ruh, yol, boya, oto av düğmesi
+export default async ({pg,shot,step,sleep})=>{ await pg.waitForFunction(()=>window.T,null,{timeout:120000}); const Y=process.env.AD||'ph';
+  await pg.evaluate(async()=>{ const v=await import('./veri.js'), i=await import('./ruh.js'); const K=T.YENI('Samet','alp'); Object.assign(K,{sv:30,akce:90000,saat:.42,x:40,z:235,at:1}); K.giy.silah={id:'k6',n:1,a:6,e:[['krit',5]]}; K.giy.zirh={id:'z4',n:1,a:4}; for(const b of v.BEC) K.bec[b.id]=3; T.basla(K); for(const [id,a] of [['rt_boga',1],['rt_boga',1],['rt_kurt',2],['rt_yilan',0],['rt_ayi',3]]) T.ekle(id,1,a); T.ekle('kizil2',30); T.O.inp.touch=matchMedia('(pointer:coarse)').matches; document.body.classList.toggle('touch',T.O.inp.touch); T.UI.kurHud(); T.O.arayuz(); });
+  await step(30); await pg.evaluate(()=>T.otoDegis()); await step(260); await shot(Y+'_0');
+  for(const [n,a,o] of [[1,'ruh',"({i:T.K().canta.findIndex(e=>e&&e.id==='rt_kurt')})"],[2,'yol','undefined'],[3,'boya','undefined'],[4,'karakter','undefined'],[5,'boy','undefined']]){ await pg.evaluate(([a,o])=>{ T.UI.ac(a,eval(o)); },[a,o]); await sleep(300); await step(1); await shot(Y+'_'+n); await pg.evaluate(()=>T.UI.kapat()); }
+};

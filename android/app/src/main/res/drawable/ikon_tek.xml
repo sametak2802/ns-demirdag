@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- tek renk simge (Android 13 temalı simgeler): sorguçlu tolga ve yanan dağ -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#FFFFFFFF" android:pathData="M54,33 C47,41 43,50 42.5,60 L65.5,60 C65,50 61,41 54,33 Z" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M53,33 L48,22 L51.5,28 L54,20 L56.5,28 L60,22 L55,33 Z" />
+    <path android:fillColor="#FFFFFFFF" android:fillType="evenOdd" android:pathData="M43,62 L65,62 L64.5,74 C63,80 58,84 54,84 C50,84 45,80 43.5,74 Z M46.5,66 L46.5,69 L52,69 L52,67 Z M61.5,66 L61.5,69 L56,69 L56,67 Z" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M40.5,58 L32,52 L18,80 L42,80 L41,70 Z" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M67.5,58 L76,52 L90,80 L66,80 L67,70 Z" />
+</vector>

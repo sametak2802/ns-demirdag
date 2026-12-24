@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ad">NS Demirdağ</string>
+    <string name="cik_sor">Çıkmak için bir daha bas</string>
+    <string name="web_yok">Oyun için telefonda Android System WebView gerekiyor. Play Store\'dan kur ya da etkinleştir, sonra oyunu tekrar aç.</string>
+    <string name="web_eski">Telefondaki Android System WebView eski (sürüm %1$s). Play Store\'dan güncellersen oyun açılır.</string>
+    <string name="web_coktu">Oyun iki kez kapandı. Ayarlardan görüntüyü Düşük yapıp tekrar dene.</string>
+    <string name="guncelle">Güncelle</string>
+    <string name="yine_ac">Yine de aç</string>
+    <string name="tekrar">Tekrar dene</string>
+    <string name="kapat">Kapat</string>
+    <color name="zemin">#0D0B0A</color>
+    <style name="Oyun" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/zemin</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowFullscreen">true</item>
+        <item name="android:colorAccent">#E8C27C</item>
+    </style>
+</resources>

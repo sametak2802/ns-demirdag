@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>NS Demirdağ</title>
+<link rel="artifact-thumbnail" href="kapak.jpg">
+<meta name="claude:search" content="NS Demirdağ, tarayıcıda oynanan 3D açık dünya RPG. Dört soy: Alp, Okçu, Kam, Lanetli. Bozkırda bir obadan başlarsın, atla ormana, çöle, karlı vadiye ve yanan dağa gidersin. Kasılma, beceri ustalığı, Yada Taşı kesme, +9 basma, ruh taşı, oto av, kendi pazar tezgâhın, boy kurma ve sancak savaşı, Demir Kule ve Ağ Mağarası zindanları, Türk masallarından reisler: Tepegöz, Karakoncolos, Demir Dev, Evren. MMORPG, hack and slash, Türk mitolojisi.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/alegreya-sc@5.2.7/latin-900.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/alegreya-sc@5.2.7/latin-ext-900.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/alegreya-sans@5.2.7/latin-500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/alegreya-sans@5.2.7/latin-ext-500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/alegreya-sans@5.2.7/latin-800.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/alegreya-sans@5.2.7/latin-ext-800.css">
+<link rel="stylesheet" href="stil.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="etiket"></div>
+<div id="sayi"></div>
+
+<section id="hud" hidden>
+  <div id="ben"><div id="h-sv">1</div><div class="b-sag"><b id="h-ad"></b><div class="cb can"><i id="h-can"></i><span id="t-can"></span></div><div class="cb ruh"><i id="h-ruh"></i><span id="t-ruh"></span></div><p id="etki"></p></div></div>
+  <div id="gorevkutu"><b id="g-ad"></b><span id="g-is"></span><em id="g-av"></em><small><u class="masa">G ile oraya koş</u><u class="mob">Dokun, oraya koş</u></small></div>
+  <div id="hedefk" hidden><p><b id="hk-ad"></b><span id="hk-sv"></span></p><div class="cb"><i id="hk-can"></i><span id="hk-y"></span></div></div>
+  <div id="sagust"><div id="mini"><canvas width="150" height="150"></canvas><u>K</u></div><b id="m-ad"></b><span><i id="m-ko"></i> <i id="m-sa"></i></span></div>
+  <nav id="menu"><button id="m-canta" title="Çanta (I)"><svg viewBox="0 0 24 24"><path d="M7 8V6a5 5 0 0 1 10 0v2M4 8h16l1 12H3zM9 12h6"/></svg><kbd>I</kbd></button><button id="m-kar" title="Karakter (C)"><svg viewBox="0 0 24 24"><path d="M12 3a4 4 0 1 1 0 8 4 4 0 0 1 0-8M4 21c0-5 3-8 8-8s8 3 8 8"/></svg><kbd>C</kbd></button><button id="m-bec" title="Beceriler (K)"><svg viewBox="0 0 24 24"><path d="M12 2l3 7 7 1-5 5 1 7-6-4-6 4 1-7-5-5 7-1z"/></svg><kbd>K</kbd></button><button id="m-boy" title="Boy (B)"><svg viewBox="0 0 24 24"><path d="M5 22V2M5 4c4-2 6 2 9 1s4-1 6-1v10c-3 0-4 1-6 1s-5-3-9-1M11 7l3 5M14 7l-3 5"/></svg><kbd>B</kbd></button><button id="m-gor" title="Görevler (L)"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-6-3-6 3zM9 8h6M9 12h6"/></svg><kbd>L</kbd></button><button id="m-har" title="Harita (M)"><svg viewBox="0 0 24 24"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15"/></svg><kbd>M</kbd></button><button id="m-oto" title="Oto av (T)"><svg viewBox="0 0 24 24"><path d="M4 4l11 11M4 4v3l9 9M4 4h3l9 9M12 17l5-5M15 15l5 5M20 4l-4.500 4.500M20 4v3l-3 3M20 4h-3l-3 3M9 14l-5 5M7 12l3 3"/></svg><kbd>T</kbd></button><button id="m-at" title="At (H)" hidden><svg viewBox="0 0 24 24"><path d="M5 21c0-6 1-9 4-12L8 5l4 2c5 1 8 5 9 9l-3 2-3-3c-1 2-1 4 0 6M11 10h.1"/></svg><kbd>H</kbd></button><button id="dur" title="Duraklat (Esc)"><svg viewBox="0 0 24 24"><path d="M9 5v14M15 5v14"/></svg></button></nav>
+  <div id="alt"><button id="p-can" class="pot kz" title="Kızıl Şerbet (Q)"><i></i><em class="cd"></em><s id="n-can">0</s><kbd>Q</kbd></button><div id="beceriler"></div><button id="p-ruh" class="pot gk" title="Gök Kımız (R)"><i></i><em class="cd"></em><s id="n-ruh">0</s><kbd>R</kbd></button></div>
+  <div id="savas" hidden><div><canvas class="sa"></canvas><b class="na"></b><u class="ka">0</u><i></i><u class="kb">0</u><b class="nb"></b><canvas class="sb"></canvas></div><p></p></div>
+  <div id="gunluk"></div>
+  <button id="ipucu"></button>
+  <div id="bolgead"><b></b><span></span></div>
+  <div id="exp"><i id="h-exp"></i><span id="t-exp"></span></div>
+</section>
+<div id="duyuru"></div>
+
+<section id="pencere" hidden><div class="pn"><header><h2 id="p-bas"></h2><button id="p-kapat" aria-label="Kapat">×</button></header><div id="p-ic"></div></div></section>
+
+<section id="oldun" hidden><div><h2>Yere düştün</h2><p id="o-yaz"></p><div class="sira"><button id="o-bura">Burada kalk</button><button id="o-koy" class="ana">Obada kalk</button></div></div></section>
+
+<section id="baslik" hidden>
+  <div class="ust"><h1>NS Demirdağ</h1><p>Dağın altında bir ateş uyandı. Atına atla, bozkır seni bekliyor.</p></div>
+  <div class="alt"><div id="yuvalar" hidden></div><button id="devam" class="ana" hidden>Oyna</button><button id="yeni" class="ana">Yeni oyun</button><button id="b-ayar">Ayarlar</button><button id="b-yeni">Yenilikler</button><button id="b-tasi">Karakter taşı</button><button id="b-surum" class="ana" hidden></button><button id="b-sil" hidden>Karakteri sil</button>
+    <p class="tus masa kls"><kbd>Sol tık</kbd> yürü, vur, konuş, topla <kbd>Sağ tuş</kbd> ya da <kbd>Ok tuşları</kbd> kamera <kbd>W A S D</kbd> yürü <kbd>Boşluk</kbd> vur <kbd>F</kbd> sıyrıl <kbd>1 - 8</kbd> beceri <kbd>Q</kbd> <kbd>R</kbd> şerbet <kbd>G</kbd> göreve koş <kbd>T</kbd> oto av <kbd>H</kbd> at</p>
+    <p class="tus masa nsn"><kbd>W A S D</kbd> yürü <kbd>Sol tık</kbd> vur <kbd>Boşluk</kbd> sıyrıl <kbd>1 - 8</kbd> beceri <kbd>Q</kbd> <kbd>R</kbd> şerbet <kbd>E</kbd> konuş <kbd>G</kbd> göreve koş <kbd>H</kbd> at <kbd>T</kbd> oto av <kbd>B</kbd> boy</p>
+    <p class="tus mob">Sol başparmak yürütür, sağ başparmak bakar. Telefonu yan tut, daha rahat.</p></div>
+</section>
+<section id="adsor" hidden><div class="kart"><h2>Soyunu seç</h2><div id="soylar"></div><p id="soy-a"></p><div id="soy-g"></div><label class="adl" for="ad">Adın ne yiğit?</label><input id="ad" maxlength="14" autocomplete="off" spellcheck="false" placeholder="Börü"><div class="sira"><button id="ad-geri">Vazgeç</button><button id="ad-tamam" class="ana">Yola çık</button></div></div></section>
+<section id="tasi" hidden><div class="kart"><h2>Karakter taşı</h2>
+  <div id="ts-ver"><p><b id="ts-a"></b></p><p>Bu kahramanı öbür cihaza götür: kodu kopyala, oradaki oyunda bu pencereye yapıştır. Buradaki de yerinde kalır.</p><div class="sira"><button id="ts-kopya" class="ana">Kodu kopyala</button></div></div>
+  <label class="adl" for="ts-kod">Öbür cihazdan gelen kod</label><textarea id="ts-kod" rows="2" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="NSD-..."></textarea>
+  <div class="sira"><button id="ts-yap">Yapıştır</button><button id="ts-getir">Karakteri getir</button><button id="ts-kapat">Kapat</button></div><p id="ts-son"></p></div></section>
+<section id="yenilik" hidden><div class="kart"><h2>Yenilikler</h2><ul>
+  <li><b>Karakter taşı</b>Başlıktaki düğme sana bir kod verir. Kahramanın telefonda, bilgisayarda kaldığı yerden sürer.</li>
+  <li class="masa"><b>Klasik fare</b>Yere tıkla yürü, yaratığa tıkla vur. Kamera sağ tuşla ya da ok tuşlarıyla döner. Ayarlardan eskisine dönersin.</li>
+  <li><b>Oto av</b>T tuşu ya da çapraz kılıç düğmesi. Kahramanın kendi avlanır, şerbet içer, düşeni toplar.</li>
+  <li><b>Ağ Mağarası</b>Ormanda, seviye 16. Sekiz yumurta kümesini patlat, Ağ Ana uyansın.</li>
+  <li><b>Boy ve sancak savaşı</b>Seviye 8. Meydandaki Boy Beyi'nden kendi boyunu kur, sancak kapmaya çık.</li>
+  <li><b>Lanetli</b>Dördüncü soy. Sol kolu yanar, 35. seviyede kanatlanır.</li>
+  <li><b>Kendi tezgâhın</b>Kuyunun yanındaki çırağa eşya bırak, fiyatını yaz. Sen yokken de satılır.</li>
+  <li><b>Yada yağmuru ve obaya akın</b>Ara ara gelir. Gök yarılınca altı taş birden düşer.</li>
+  <li><b>Ruh taşı, kervan, boyama</b>Silahına ruh tak, Sencer'le uzağa git, Umay'a kaftanını boyat.</li>
+  <li><b>Okey masası</b>Ateşin yanındaki Okeyci Dede'nin karşısına otur, per aç, puanın kadar akçe al.</li>
+  <li><b>Sıralama</b>Karakter ekranından bak, kaçıncı alpsin gör.</li></ul>
+  <div class="sira"><button id="y-kapat" class="ana">Tamam</button></div></div></section>
+<section id="ayar" hidden><div class="kart"><h2>Ayarlar</h2><div class="ayg">
+  <label>Müzik<input id="a-m" type="range" min="0" max="1" step=".05"></label>
+  <label>Efekt sesi<input id="a-s" type="range" min="0" max="1" step=".05"></label>
+  <label>Bakış hassasiyeti<input id="a-h" type="range" min=".3" max="2.5" step=".1"></label>
+  <label class="masa">Fare<select id="a-f"><option value="1">Klasik, imleç serbest</option><option value="0">Nişanlı, imleç kilitli</option></select></label>
+  <label>Görüntü<select id="a-q"><option value="oto">Otomatik</option><option value="dusuk">Düşük</option><option value="orta">Orta</option><option value="yuksek">Yüksek</option><option value="ultra">Ultra</option></select></label>
+  <label>Yapay oyuncular<select id="a-y"><option value="1">Açık</option><option value="0">Kapalı</option></select></label>
+  <label>Kare hızı<select id="a-hz"><option value="30">30, pil dostu</option><option value="60">60</option><option value="0">En yüksek</option></select></label>
+  <label class="uyg">Ekran<select id="a-yon"><option value="yatay">Yatay</option><option value="dikey">Dikey</option><option value="oto">Telefona göre</option></select></label></div>
+  <div class="sira"><button id="a-tam">Tam ekran</button><button id="a-ana" hidden>Ana menü</button><button id="a-cik" class="uyg">Oyundan çık</button><button id="a-kapat" class="ana">Tamam</button></div>
+</div></section>
+<section id="sinema" hidden><u></u><p></p><small>Geçmek için dokun</small><i class="kr"></i></section>
+<div id="perde"></div>
+<section id="yukle"><div><b>NS Demirdağ</b><p id="yzd">Dünya yükleniyor</p><div class="bar"><i id="ybar"></i></div><p id="yb"></p></div></section>
+<script type="module" src="oyun.js"></script>
+</body>
+</html>

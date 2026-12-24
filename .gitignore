@@ -1,0 +1,17 @@
+# derleme
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+*.apk
+# imza anahtarı ve şifresi depoya girmez
+android/imza.properties
+*.jks
+*.keystore
+# araçlar
+node_modules/
+__pycache__/
+test/*.jpg
+test/*.png
+.idea/
+.DS_Store

@@ -1,0 +1,4 @@
+export default async ({pg,shot,step,sleep})=>{ await pg.waitForFunction(()=>window.T,{timeout:180000});
+  await pg.evaluate(()=>{ T.CH.forEach((c,i)=>{ const x=[-1.2,1.4,4.2,8][i], z=338; c.g.position.set(x,T.W.yer.h(x,z),z); c.yaw=.9; }); BAK([1.4,1.3,342.2],[.4,.6,338],50,.34); }); await step(3); await shot('g_1');
+  console.log('#', await pg.evaluate(()=>{ const s=T.W.sun, c=s.shadow.camera; return JSON.stringify({cast:s.castShadow, map:!!s.shadow.map, pos:s.position.toArray().map(v=>+v.toFixed(1)), tgt:s.target.position.toArray().map(v=>+v.toFixed(1)), near:c.near, far:c.far, r:c.right, int:s.intensity, col:s.color.toArray(), recv:T.W.yer.mesh.receiveShadow, en:T.E.r.shadowMap.enabled, type:T.E.r.shadowMap.type}); }));
+  await pg.evaluate(()=>{ BAK([6.5,1.3,341.6],[4,.8,338],50,.34); }); await step(3); await shot('g_2'); };
