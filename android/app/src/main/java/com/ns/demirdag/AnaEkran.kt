@@ -32,7 +32,6 @@ import android.webkit.WebViewClient
 import android.widget.FrameLayout
 import android.widget.Toast
 import android.window.OnBackInvokedDispatcher
-import org.json.JSONObject
 import java.io.ByteArrayInputStream
 import java.io.IOException
 import java.net.HttpURLConnection
@@ -224,7 +223,7 @@ class AnaEkran : Activity() {
 
         @JavascriptInterface fun surum(): String = BuildConfig.VERSION_NAME
         @JavascriptInterface fun yeni(): String = yeniSurum
-        @JavascriptInterface fun indir() { runOnUiThread { ac("https://github.com/${BuildConfig.DEPO}/releases/latest/download/NS-Demirdag.apk") } }
+        @JavascriptInterface fun indir() { runOnUiThread { ac("https://github.com/${BuildConfig.DEPO}/raw/indir/NS-Demirdag.apk") } }
         @JavascriptInterface fun cik() { runOnUiThread { finishAndRemoveTask() } }
     }
 
@@ -232,16 +231,15 @@ class AnaEkran : Activity() {
         try { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(adres)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) } catch (e: Exception) { Log.w(IZ, "açılamadı: $adres", e) }
     }
 
-    /** GitHub'da daha yeni bir sürüm varsa başlıkta düğme çıkar. Depo gizliyse ya da internet yoksa sessizce geçer. */
+    /** GitHub'daki "indir" dalında daha yeni bir sürüm varsa başlıkta düğme çıkar. İnternet yoksa sessizce geçer. */
     private fun surumBak() {
         thread(isDaemon = true) {
             try {
-                val c = URL("https://api.github.com/repos/${BuildConfig.DEPO}/releases/latest").openConnection() as HttpURLConnection
+                val c = URL("https://raw.githubusercontent.com/${BuildConfig.DEPO}/indir/surum.txt").openConnection() as HttpURLConnection
                 c.connectTimeout = 5000; c.readTimeout = 5000
-                c.setRequestProperty("Accept", "application/vnd.github+json")
                 if (c.responseCode == 200) {
-                    val s = JSONObject(c.inputStream.bufferedReader().use { it.readText() }).getString("tag_name").removePrefix("v")
-                    if (dahaYeni(s, BuildConfig.VERSION_NAME)) yeniSurum = s
+                    val s = c.inputStream.bufferedReader().use { it.readLine() }.orEmpty().trim()
+                    if (SURUM.matches(s) && dahaYeni(s, BuildConfig.VERSION_NAME)) yeniSurum = s
                 }
                 c.disconnect()
             } catch (e: Exception) { Log.d(IZ, "sürüm bakılamadı: ${e.message}") }
@@ -275,6 +273,7 @@ class AnaEkran : Activity() {
         private const val ON = "o:"
         private const val YON = "yon"
         private const val EN_AZ_WEBVIEW = 104
+        private val SURUM = Regex("""\d{1,3}(\.\d{1,3}){1,2}""")
         private val ZEMIN = Color.rgb(13, 11, 10)
         private val BASLIK = mapOf("Cache-Control" to "no-cache", "Access-Control-Allow-Origin" to "*")
         private val TUR = mapOf(

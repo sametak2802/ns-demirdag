@@ -12,7 +12,7 @@ Tek kişiliktir. Obada ve bozkırda gördüğün öbür oyuncular yapaydır.
 
 ## Telefona kur
 
-1. [**NS-Demirdag.apk** dosyasını indir](https://github.com/sametak2802/ns-demirdag/releases/latest/download/NS-Demirdag.apk).
+1. [**NS-Demirdag.apk** dosyasını indir](https://github.com/sametak2802/ns-demirdag/raw/indir/NS-Demirdag.apk).
 2. İnen dosyaya dokun. "Bilinmeyen kaynak" uyarısı çıkarsa **Ayarlar**'a bas, izin ver.
 3. **Yükle** de, aç.
 

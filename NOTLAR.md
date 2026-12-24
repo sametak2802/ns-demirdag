@@ -44,7 +44,7 @@ Oyunu geliştirirken bakılacak yer. İsimler, yaratıklar, eşyalar ve harita b
 1. `dag/` içinde değişikliği yap, `./test/kontrol.sh dag`.
 2. `android/app/build.gradle.kts`: `surumAd`, `surumKod` artır.
 3. `./gradlew :app:assembleRelease` (aynı imza anahtarıyla).
-4. GitHub'da `vX.Y` etiketiyle sürüm aç, APK'yı `NS-Demirdag.apk` adıyla ekle. Eski sürümü olan telefonda başlıkta "Yeni sürüm" düğmesi çıkar.
+4. `arac/indir_dali.sh <apk> X.Y`: APK'yı ve `surum.txt` dosyasını `indir` dalına koyar. Bu dal tek kayıtlık tutulur, ana dal şişmez. Eski sürümü olan telefonda başlıkta "Yeni sürüm" düğmesi çıkar.
 
 ## Sıradaki fikirler
 
