@@ -7,5 +7,5 @@ for f in anim_az.py arazi.c dunya_paket.py fark.py glb.py lod.mjs lst.mjs pul.py
 for f in bl bocek canavar dunya dusman evren ikon kaya_doku koy kule rig silah tex_dag texlib yay; do cp blender/$f.py $R/blender/; done; cp blender/rig.json $R/blender/
 cp insan/*.py insan/*.mjs insan/*.js insan/*.html insan/*.c insan/*.sh $R/insan/; rm -f $R/insan/dene*.py $R/insan/incelt5.mjs; cp hayvan/*.py $R/hayvan/
 cp audio/dag.py audio/savas.py audio/synth.py $R/audio/
-for f in akin apk av1 b1 b2 b3 b4 b5 b6 bn bot2 bot_dag e1 e2 fr ft fz fz2 g1 h1 h2 hiz hl i1 i2 i3 ilk k1 k2 kapak kapak2 kr l1 mg mini oa oa2 oa3 ok ok2 ot pf2 pf3 pf4 ph r1 r2 rt s1 s2 s3 s4 s5 s6 s7 shot simge tk tl1 tl2 tp ts1 tz w1 w2 w3 yg yn yn2 z1 z2 z3 ct dz hr hy hz kn sf sp yy gor; do [ -f test/$f.mjs ] && cp test/$f.mjs $R/test/; done; cp test/kontrol.sh $R/test/
+for f in akin apk av1 b1 b2 b3 b4 b5 b6 bn bot2 bot_dag e1 e2 fr ft fz fz2 g1 h1 h2 hiz hl i1 i2 i3 ilk k1 k2 kapak kapak2 kr l1 mg mini oa oa2 oa3 ok ok2 ot pf2 pf3 pf4 ph r1 r2 rt s1 s2 s3 s4 s5 s6 s7 shot simge tk tl1 tl2 tp ts1 tz w1 w2 w3 yg yn yn2 z1 z2 z3 ct dz hr hy hz kn sf sp yy gor oa4 ot2 oy yk kapak3; do [ -f test/$f.mjs ] && cp test/$f.mjs $R/test/; done; cp test/kontrol.sh $R/test/
 echo "tamam"; du -sh $R/dag | cut -f1; ls $R/test | wc -l
